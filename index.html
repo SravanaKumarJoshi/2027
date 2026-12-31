@@ -49,7 +49,7 @@
 
         /* Safe-area aware bottom HUD spacing for notched phones */
         .safe-bottom {
-            bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+            bottom: max(0.75rem, env(safe-area-inset-bottom, 0.75rem));
         }
 
         /* Realistic Glassmorphic & Metallic Rose-Champagne Trigger Button */
@@ -146,6 +146,10 @@
             filter: blur(0px);
         }
 
+        #greetingMessage {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
         /* Subtle HUD Glass Pills */
         .hud-pill {
             background: rgba(24, 11, 23, 0.64);
@@ -201,103 +205,111 @@
     </div>
 
     <!-- Center Stage: Post-Click Editorial Reveal -->
-    <main id="stageCenter" class="fixed inset-0 z-20 flex flex-col items-center justify-center px-4 pb-16 sm:pb-0 pointer-events-none">
+    <main id="stageCenter" class="fixed inset-0 z-20 flex flex-col items-center justify-center px-4 pb-24 sm:pb-0 pointer-events-none">
         <div id="revealContainer" class="reveal-container w-full max-w-2xl mx-auto text-center px-2 sm:px-4">
-            <p class="text-[10px] sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.38em] text-rose-300/90 font-medium mb-2 sm:mb-3 flex items-center justify-center gap-1.5 sm:gap-2.5">
+            <p class="text-[10px] sm:text-sm uppercase tracking-[0.22em] sm:tracking-[0.38em] text-rose-300/90 font-medium mb-2 sm:mb-3 flex items-center justify-center gap-1.5 sm:gap-2.5">
                 <span class="text-rose-300/85 text-xs sm:text-sm">♥</span>
                 <span>♡ Welcome to a New Chapter ♡</span>
                 <span class="text-rose-300/85 text-xs sm:text-sm">♥</span>
             </p>
 
-            <h1 class="font-editorial title-bloom text-[2.55rem] sm:text-7xl md:text-8xl font-bold tracking-tight leading-[1.08]">
+            <h1 class="font-editorial title-bloom text-[2.3rem] sm:text-7xl md:text-8xl font-bold tracking-tight leading-[1.08]">
                 Happy New Year
-                <span class="block text-5xl sm:text-8xl md:text-9xl mt-1 tracking-wider">♥ 2027 ♥</span>
+                <span class="block text-[2.85rem] sm:text-8xl md:text-9xl mt-1 tracking-wider">♥ 2027 ♥</span>
             </h1>
 
-            <p id="greetingMessage" class="mt-4 sm:mt-6 text-xs sm:text-lg text-rose-50/90 font-light leading-relaxed max-w-xl mx-auto px-1">
+            <p id="greetingMessage" class="mt-3 sm:mt-6 text-xs sm:text-lg text-rose-50/90 font-light leading-relaxed max-w-xl mx-auto px-1">
                 Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. May every endeavor bring lasting joy, love, and prosperity. ♥
             </p>
 
-            <div class="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm text-rose-200/85 font-editorial italic px-2">
+            <div class="mt-3.5 sm:mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm text-rose-200/85 font-editorial italic px-2">
                 <span>— Warmest regards ♥ by</span>
-                <span id="senderNameDisplay" class="not-italic font-sans font-medium text-rose-300 border-b border-rose-300/40 pb-0.5 cursor-pointer hover:text-rose-100 pointer-events-auto" title="Click to personalize sender name">
+                <span id="senderNameDisplay" class="not-italic font-sans font-medium text-rose-300 border-b border-rose-300/40 py-1 px-1 cursor-pointer hover:text-rose-100 pointer-events-auto" title="Click to personalize sender name">
                     Your Caretaker
                 </span>
             </div>
         </div>
     </main>
 
-    <!-- Bottom Subtle Action Pill (Appears after Reveal, Responsive & Safe-Area Aware) -->
-    <footer id="bottomActions" class="fixed safe-bottom left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1.5rem)] max-w-fit opacity-0 translate-y-4 pointer-events-none transition-all duration-700">
-        <div class="hud-pill px-2 py-1.5 rounded-full flex items-center justify-center gap-1 sm:gap-2">
+    <!-- Bottom Subtle Action Pill (Appears after Reveal, Mobile Grid + Desktop Pill) -->
+    <footer id="bottomActions" class="fixed safe-bottom left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1rem)] max-w-xl sm:max-w-fit opacity-0 translate-y-4 pointer-events-none transition-all duration-700">
+        <div class="hud-pill px-2 py-2 sm:py-1.5 rounded-2xl sm:rounded-full grid grid-cols-3 sm:flex sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-1.5">
+            <button id="nextGreetingBtn" type="button"
+                class="min-h-[38px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-rose-200 hover:text-white active:bg-rose-300/25 hover:bg-rose-300/15 transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1"
+                title="Generate a different greeting message">
+                <span>New Wish</span>
+                <span class="text-rose-300">↻</span>
+            </button>
+
+            <span class="hidden sm:inline-block w-px h-3.5 bg-rose-200/20"></span>
+
             <button id="copyGreetingBtn" type="button"
-                class="px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-100 hover:bg-rose-300/15 active:bg-rose-300/25 transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+                class="min-h-[38px] sm:min-h-0 px-2.5 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-rose-100 hover:bg-rose-300/15 active:bg-rose-300/25 transition cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap">
                 <svg class="w-3.5 h-3.5 text-rose-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
-                <span class="sm:hidden">Copy Wish</span>
-                <span class="hidden sm:inline">Copy Professional Greeting</span>
+                <span>Copy</span>
             </button>
 
-            <span class="w-px h-4 bg-rose-200/20"></span>
+            <span class="hidden sm:inline-block w-px h-3.5 bg-rose-200/20"></span>
 
             <button id="sendWishBtn" type="button"
-                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-200 hover:text-white active:bg-rose-300/25 hover:bg-rose-300/15 transition cursor-pointer whitespace-nowrap flex items-center gap-1">
-                <span>Send a Wish</span>
+                class="min-h-[38px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-rose-200 hover:text-white active:bg-rose-300/25 hover:bg-rose-300/15 transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1">
+                <span>Lantern</span>
                 <span class="text-rose-300">♥</span>
             </button>
 
-            <span class="w-px h-4 bg-rose-200/20"></span>
+            <span class="hidden sm:inline-block w-px h-3.5 bg-rose-200/20"></span>
 
             <button id="grandSalvoBtn" type="button"
-                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-amber-200 hover:text-white active:bg-amber-300/25 hover:bg-amber-300/15 transition cursor-pointer whitespace-nowrap flex items-center gap-1">
-                <span>Sparkle Show</span>
+                class="min-h-[38px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-amber-200 hover:text-white active:bg-amber-300/25 hover:bg-amber-300/15 transition cursor-pointer whitespace-nowrap flex items-center justify-center gap-1">
+                <span>Sparkle</span>
                 <span>✦</span>
             </button>
 
-            <span class="w-px h-4 bg-rose-200/20"></span>
+            <span class="hidden sm:inline-block w-px h-3.5 bg-rose-200/20"></span>
 
             <button id="editSenderBtn" type="button"
-                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-200/75 hover:text-rose-100 active:bg-white/10 hover:bg-white/5 transition cursor-pointer whitespace-nowrap">
-                Personalize
+                class="min-h-[38px] sm:min-h-0 px-2 sm:px-2.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-rose-200/80 hover:text-rose-100 active:bg-white/10 hover:bg-white/5 transition cursor-pointer whitespace-nowrap flex items-center justify-center">
+                Edit
             </button>
 
-            <span class="w-px h-4 bg-rose-200/20"></span>
+            <span class="hidden sm:inline-block w-px h-3.5 bg-rose-200/20"></span>
 
             <button id="replayBtn" type="button"
-                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-200/75 hover:text-rose-100 active:bg-white/10 hover:bg-white/5 transition cursor-pointer whitespace-nowrap">
+                class="min-h-[38px] sm:min-h-0 px-2 sm:px-2.5 py-1.5 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-medium text-rose-200/80 hover:text-rose-100 active:bg-white/10 hover:bg-white/5 transition cursor-pointer whitespace-nowrap flex items-center justify-center">
                 Replay
             </button>
         </div>
     </footer>
 
     <!-- Minimal Inline Sender Personalization Popover -->
-    <div id="personalizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="hud-pill rounded-2xl w-full max-w-sm p-5 border border-rose-300/30">
+    <div id="personalizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+        <div class="hud-pill rounded-2xl w-full max-w-sm p-5 border border-rose-300/30 my-auto">
             <h3 class="font-editorial text-lg font-semibold text-rose-200">Personalize Signature</h3>
             <p class="text-xs text-rose-200/60 mt-1">Customize the sender name &amp; message for copying or sharing.</p>
             <form id="personalizeForm" class="mt-4 space-y-3">
                 <div>
                     <label class="block text-[11px] uppercase tracking-wider text-rose-200/80 mb-1">From</label>
                     <input id="senderInput" type="text" maxlength="60" value="Your Caretaker"
-                        class="selectable-text w-full px-3 py-2 rounded-lg bg-black/60 border border-rose-200/25 text-xs text-white focus:outline-none focus:border-rose-300">
+                        class="selectable-text w-full px-3 py-2.5 rounded-lg bg-black/60 border border-rose-200/25 text-base sm:text-xs text-white focus:outline-none focus:border-rose-300">
                 </div>
                 <div>
                     <label class="block text-[11px] uppercase tracking-wider text-rose-200/80 mb-1">Message</label>
                     <textarea id="messageInput" rows="3" maxlength="240"
-                        class="selectable-text w-full px-3 py-2 rounded-lg bg-black/60 border border-rose-200/25 text-xs text-white focus:outline-none focus:border-rose-300">Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. May every endeavor bring lasting joy, love, and prosperity. ♥</textarea>
+                        class="selectable-text w-full px-3 py-2.5 rounded-lg bg-black/60 border border-rose-200/25 text-base sm:text-xs text-white focus:outline-none focus:border-rose-300">Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. May every endeavor bring lasting joy, love, and prosperity. ♥</textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" id="cancelPersonalizeBtn" class="px-3 py-1.5 text-xs text-rose-200/60 hover:text-white cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-4 py-1.5 rounded-lg bg-rose-300/90 text-slate-950 font-semibold text-xs hover:bg-rose-200 cursor-pointer">Save</button>
+                    <button type="button" id="cancelPersonalizeBtn" class="min-h-[40px] px-4 py-2 text-xs text-rose-200/70 hover:text-white cursor-pointer">Cancel</button>
+                    <button type="submit" class="min-h-[40px] px-5 py-2 rounded-lg bg-rose-300/90 text-slate-950 font-semibold text-xs hover:bg-rose-200 cursor-pointer">Save</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Non-Intrusive Toast Notification -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
-        <div class="hud-pill px-4 py-2 rounded-full text-xs text-rose-200 border border-rose-300/40">
+    <div id="toast" class="fixed top-6 sm:top-16 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-2rem)] opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
+        <div class="hud-pill px-4 py-2 rounded-full text-xs text-rose-200 border border-rose-300/40 text-center">
             <span id="toastText">Copied to clipboard</span>
         </div>
     </div>
@@ -335,8 +347,20 @@
             horizonY: 0,
             autoShowTimer: 0,
             shootingStarTimer: 0,
-            charmSpawnTimer: 0
+            charmSpawnTimer: 0,
+            greetingIndex: 0
         };
+
+        const GREETING_TEMPLATES = [
+            "Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. May every endeavor bring lasting joy, love, and prosperity. ♥",
+            "As 2027 begins, may every sunrise bring you peace of mind, every step lead toward your brightest dreams, and every day remind you how deeply cared for you are. ♥",
+            "Here is to 365 new chances to smile, grow, and shine. May 2027 surround you with gentle moments, good health, and boundless happiness. ♥",
+            "Sending my warmest wishes for a truly extraordinary 2027. May your hard work blossom into success and your heart stay full of joy all year long. ♥",
+            "May the new year bring calm mornings, inspiring adventures, and every blessing you have been hoping for. Wishing you a radiant 2027 ahead. ♥",
+            "Stepping into 2027 with gratitude and hope for you—may this chapter be filled with laughter, comfort, and dreams turning effortlessly into reality. ♥",
+            "Wishing you a year as bright and wonderful as the kindness you bring into the world. May 2027 reward you with love, strength, and serenity. ♥",
+            "Cheers to fresh beginnings and beautiful horizons in 2027! No matter where the year takes you, may you always feel supported, safe, and cherished. ♥"
+        ];
 
         const FALLING_CHARM_DATA = [
             { symbol: '♥', color: '#ff9ebb', glow: '255, 158, 187', note: 'Endless Love & Warmth in 2027 ♥' },
@@ -410,9 +434,7 @@
                         osc.start(now + idx * 0.045);
                         osc.stop(now + 2.6 + idx * 0.1);
                     });
-                } catch (_) {
-                    // Fail silently if browser blocks audio
-                }
+                } catch (_) {}
             }
 
             playFireworkBurst(intensity = 1) {
@@ -446,9 +468,7 @@
                     filter.connect(gain);
                     gain.connect(this.ctx.destination);
                     noise.start(now);
-                } catch (_) {
-                    // Fail silently
-                }
+                } catch (_) {}
             }
 
             playChimeNote() {
@@ -471,9 +491,7 @@
                     gain.connect(this.ctx.destination);
                     osc.start(now);
                     osc.stop(now + 1.15);
-                } catch (_) {
-                    // Fail silently
-                }
+                } catch (_) {}
             }
         }
 
@@ -482,13 +500,14 @@
         // --- Canvas Resize & Scene Setup ---
         function resizeCanvas() {
             app.dpr = Math.min(window.devicePixelRatio || 1, 2);
-            app.width = window.innerWidth;
-            app.height = window.innerHeight;
+            const rect = canvas.getBoundingClientRect();
+            app.width = Math.max(1, rect.width || window.innerWidth);
+            app.height = Math.max(1, rect.height || window.innerHeight);
             canvas.width = Math.floor(app.width * app.dpr);
             canvas.height = Math.floor(app.height * app.dpr);
             ctx.setTransform(app.dpr, 0, 0, app.dpr, 0, 0);
 
-            app.horizonY = app.height * 0.82;
+            app.horizonY = app.height * (app.width < 640 ? 0.8 : 0.82);
             buildStars();
             buildClouds();
             buildSkyline();
@@ -980,7 +999,7 @@
                 drawCanvasHeart(hp.x, hp.y, hp.size, hp.rot, fill, stroke, hp.useGlyph);
             }
 
-            // Update & Draw Glowing Wish Heart Lanterns released via "Send a Wish ♥"
+            // Update & Draw Glowing Wish Heart Lanterns released via "Lantern ♥"
             for (let i = app.wishLanterns.length - 1; i >= 0; i--) {
                 const wl = app.wishLanterns[i];
                 wl.sway += 0.03;
@@ -1407,7 +1426,7 @@
 
         celebrateBtn.addEventListener('click', triggerCelebration);
 
-        // --- UI Controls, Clipboard & Personalization ---
+        // --- UI Controls, Greeting Generator, Clipboard & Personalization ---
         let toastTimeout = null;
         function showToast(text) {
             const toast = document.getElementById('toast');
@@ -1422,12 +1441,29 @@
         }
 
         function copyText(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => {
+                    fallbackCopyText(text, successMsg);
+                });
+                return;
+            }
+            fallbackCopyText(text, successMsg);
+        }
+
+        function fallbackCopyText(text, successMsg) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
+            textarea.setAttribute('readonly', '');
             textarea.style.position = 'fixed';
+            textarea.style.top = '0';
+            textarea.style.left = '-9999px';
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
+            textarea.focus();
             textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
             try {
                 document.execCommand('copy');
                 showToast(successMsg);
@@ -1437,11 +1473,33 @@
             document.body.removeChild(textarea);
         }
 
+        const greetingMessageEl = document.getElementById('greetingMessage');
+
+        function cycleGreetingMessage() {
+            app.greetingIndex = (app.greetingIndex + 1) % GREETING_TEMPLATES.length;
+            const nextMsg = GREETING_TEMPLATES[app.greetingIndex];
+
+            greetingMessageEl.style.opacity = '0';
+            greetingMessageEl.style.transform = 'translateY(6px)';
+            setTimeout(() => {
+                greetingMessageEl.textContent = nextMsg;
+                greetingMessageEl.style.opacity = '1';
+                greetingMessageEl.style.transform = 'translateY(0)';
+            }, 160);
+
+            sound.playChimeNote();
+            const sender = document.getElementById('senderNameDisplay').textContent.trim();
+            const formatted = `Happy New Year ♥ 2027 ♥\n\n${nextMsg}\n\n— Warmest regards ♥ by ${sender}`;
+            copyText(formatted, `New wish #${app.greetingIndex + 1} generated & copied ♥`);
+        }
+
+        document.getElementById('nextGreetingBtn').addEventListener('click', cycleGreetingMessage);
+
         document.getElementById('copyGreetingBtn').addEventListener('click', () => {
-            const msg = document.getElementById('greetingMessage').textContent.trim();
+            const msg = greetingMessageEl.textContent.trim();
             const sender = document.getElementById('senderNameDisplay').textContent.trim();
             const formatted = `Happy New Year ♥ 2027 ♥\n\n${msg}\n\n— Warmest regards ♥ by ${sender}`;
-            copyText(formatted, 'Professional greeting copied ♥');
+            copyText(formatted, 'Greeting copied to clipboard ♥');
         });
 
         // Release a glowing heart wish lantern into the sky
@@ -1487,7 +1545,7 @@
 
         function openPersonalizeModal() {
             senderInput.value = document.getElementById('senderNameDisplay').textContent.trim();
-            messageInput.value = document.getElementById('greetingMessage').textContent.trim();
+            messageInput.value = greetingMessageEl.textContent.trim();
             personalizeModal.classList.remove('hidden');
             personalizeModal.classList.add('flex');
         }
@@ -1504,9 +1562,9 @@
         document.getElementById('personalizeForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const newSender = senderInput.value.trim() || 'Your Caretaker';
-            const newMsg = messageInput.value.trim() || 'Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. ♥';
+            const newMsg = messageInput.value.trim() || GREETING_TEMPLATES[0];
             document.getElementById('senderNameDisplay').textContent = newSender;
-            document.getElementById('greetingMessage').textContent = newMsg;
+            greetingMessageEl.textContent = newMsg;
             closePersonalizeModal();
             showToast('Signature updated ♥');
         });
