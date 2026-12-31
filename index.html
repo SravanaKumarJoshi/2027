@@ -47,10 +47,12 @@
             font-family: 'Playfair Display', serif;
         }
 
+        /* Safe-area aware bottom HUD spacing for notched phones */
         .safe-bottom {
             bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
         }
 
+        /* Realistic Glassmorphic & Metallic Rose-Champagne Trigger Button */
         .celebrate-btn {
             position: relative;
             max-width: calc(100vw - 2rem);
@@ -115,6 +117,7 @@
             transform: scale(0.95) !important;
         }
 
+        /* Editorial Reveal Typography & Rose-Champagne Atmospheric Bloom */
         .title-bloom {
             background: linear-gradient(
                 180deg,
@@ -129,11 +132,11 @@
 
         .reveal-container {
             opacity: 0;
-            transform: translateY(22px) scale(0.97);
-            filter: blur(8px);
-            transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
-                        filter 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(16px) scale(0.98);
+            filter: blur(5px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
         }
 
@@ -143,6 +146,7 @@
             filter: blur(0px);
         }
 
+        /* Subtle HUD Glass Pills */
         .hud-pill {
             background: rgba(24, 11, 23, 0.64);
             backdrop-filter: blur(14px);
@@ -157,6 +161,7 @@
             background: rgba(36, 16, 34, 0.78);
         }
 
+        /* Enable text selection inside inputs */
         .selectable-text {
             user-select: text;
             -webkit-user-select: text;
@@ -165,8 +170,10 @@
 </head>
 <body>
 
+    <!-- Fullscreen Multi-Layer Physics Canvas (Sky, Skyline, Fireworks, Confetti, Sparkler) -->
     <canvas id="sceneCanvas" class="fixed inset-0 w-full h-full block sm:cursor-none"></canvas>
 
+    <!-- State 1: Anticipation Trigger (Dead-Center of Viewport) -->
     <div id="triggerWrapper" class="fixed inset-0 z-20 flex items-center justify-center px-3 sm:px-4 pointer-events-none transition-opacity duration-500">
         <button id="celebrateBtn" type="button"
             class="celebrate-btn pointer-events-auto p-1.5 sm:p-2.5 rounded-full cursor-pointer group flex items-center justify-center">
@@ -176,7 +183,7 @@
                     <svg class="w-4 h-4 sm:w-6 sm:h-6 text-rose-300 shrink-0 drop-shadow-[0_0_10px_rgba(251,113,133,0.85)] group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.653 16.915l-.005-.003-.019-.01a20.759 20.759 0 01-1.162-.682 22.045 22.045 0 01-2.582-1.9C4.045 12.733 2 10.352 2 7.5a4.5 4.5 0 018-2.828A4.5 4.5 0 0118 7.5c0 2.852-2.044 5.233-3.885 6.82a22.049 22.049 0 01-3.744 2.582l-.019.01-.005.003h-.002a.739.739 0 01-.69.001l-.002-.001z" />
                     </svg>
-                    <span class="font-editorial text-base xs:text-lg sm:text-3xl tracking-[0.12em] sm:tracking-[0.16em] uppercase font-semibold text-rose-100 group-hover:text-white transition-colors whitespace-nowrap">
+                    <span class="font-editorial text-base sm:text-3xl tracking-[0.12em] sm:tracking-[0.16em] uppercase font-semibold text-rose-100 group-hover:text-white transition-colors whitespace-nowrap">
                         Celebrate 2027
                     </span>
                     <svg class="w-4 h-4 sm:w-6 sm:h-6 text-rose-300 shrink-0 drop-shadow-[0_0_10px_rgba(251,113,133,0.85)] group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20">
@@ -193,6 +200,7 @@
         </button>
     </div>
 
+    <!-- Center Stage: Post-Click Editorial Reveal -->
     <main id="stageCenter" class="fixed inset-0 z-20 flex flex-col items-center justify-center px-4 pb-16 sm:pb-0 pointer-events-none">
         <div id="revealContainer" class="reveal-container w-full max-w-2xl mx-auto text-center px-2 sm:px-4">
             <p class="text-[10px] sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.38em] text-rose-300/90 font-medium mb-2 sm:mb-3 flex items-center justify-center gap-1.5 sm:gap-2.5">
@@ -212,13 +220,14 @@
 
             <div class="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm text-rose-200/85 font-editorial italic px-2">
                 <span>— Warmest regards ♥ by</span>
-                <span id="senderNameDisplay" class="not-italic font-sans font-medium text-rose-300 border-b border-rose-300/40 pb-0.5 cursor-pointer hover:text-rose-100" title="Click to personalize sender name">
+                <span id="senderNameDisplay" class="not-italic font-sans font-medium text-rose-300 border-b border-rose-300/40 pb-0.5 cursor-pointer hover:text-rose-100 pointer-events-auto" title="Click to personalize sender name">
                     Your Caretaker
                 </span>
             </div>
         </div>
     </main>
 
+    <!-- Bottom Subtle Action Pill (Appears after Reveal, Responsive & Safe-Area Aware) -->
     <footer id="bottomActions" class="fixed safe-bottom left-1/2 -translate-x-1/2 z-30 w-[calc(100vw-1.5rem)] max-w-fit opacity-0 translate-y-4 pointer-events-none transition-all duration-700">
         <div class="hud-pill px-2 py-1.5 rounded-full flex items-center justify-center gap-1 sm:gap-2">
             <button id="copyGreetingBtn" type="button"
@@ -228,6 +237,22 @@
                 </svg>
                 <span class="sm:hidden">Copy Wish</span>
                 <span class="hidden sm:inline">Copy Professional Greeting</span>
+            </button>
+
+            <span class="w-px h-4 bg-rose-200/20"></span>
+
+            <button id="sendWishBtn" type="button"
+                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-rose-200 hover:text-white active:bg-rose-300/25 hover:bg-rose-300/15 transition cursor-pointer whitespace-nowrap flex items-center gap-1">
+                <span>Send a Wish</span>
+                <span class="text-rose-300">♥</span>
+            </button>
+
+            <span class="w-px h-4 bg-rose-200/20"></span>
+
+            <button id="grandSalvoBtn" type="button"
+                class="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium text-amber-200 hover:text-white active:bg-amber-300/25 hover:bg-amber-300/15 transition cursor-pointer whitespace-nowrap flex items-center gap-1">
+                <span>Sparkle Show</span>
+                <span>✦</span>
             </button>
 
             <span class="w-px h-4 bg-rose-200/20"></span>
@@ -246,6 +271,7 @@
         </div>
     </footer>
 
+    <!-- Minimal Inline Sender Personalization Popover -->
     <div id="personalizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
         <div class="hud-pill rounded-2xl w-full max-w-sm p-5 border border-rose-300/30">
             <h3 class="font-editorial text-lg font-semibold text-rose-200">Personalize Signature</h3>
@@ -259,7 +285,7 @@
                 <div>
                     <label class="block text-[11px] uppercase tracking-wider text-rose-200/80 mb-1">Message</label>
                     <textarea id="messageInput" rows="3" maxlength="240"
-                        class="selectable-text w-full px-3 py-2 rounded-lg bg-black/60 border border-rose-200/25 text-xs text-white focus:outline-none focus:border-rose-300">Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. May every endeavor bring lasting joy, love, and prosperity.</textarea>
+                        class="selectable-text w-full px-3 py-2 rounded-lg bg-black/60 border border-rose-200/25 text-xs text-white focus:outline-none focus:border-rose-300">Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. May every endeavor bring lasting joy, love, and prosperity. ♥</textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-1">
                     <button type="button" id="cancelPersonalizeBtn" class="px-3 py-1.5 text-xs text-rose-200/60 hover:text-white cursor-pointer">Cancel</button>
@@ -269,6 +295,7 @@
         </div>
     </div>
 
+    <!-- Non-Intrusive Toast Notification -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
         <div class="hud-pill px-4 py-2 rounded-full text-xs text-rose-200 border border-rose-300/40">
             <span id="toastText">Copied to clipboard</span>
@@ -276,9 +303,13 @@
     </div>
 
     <script>
+        /**
+         * Twilight Rose & Pyrotechnic Physics Engine — Happy New Year 2027
+         */
         const canvas = document.getElementById('sceneCanvas');
         const ctx = canvas.getContext('2d');
 
+        // --- Application State ---
         const app = {
             width: 0,
             height: 0,
@@ -296,597 +327,469 @@
             smokePuffs: [],
             confetti: [],
             stars: [],
+            shootingStars: [],
+            wishLanterns: [],
+            fallingCharms: [],
+            floatingNotes: [],
             buildings: [],
             horizonY: 0,
-            autoShowTimer: 0
+            autoShowTimer: 0,
+            shootingStarTimer: 0,
+            charmSpawnTimer: 0
         };
 
-        const PYRO_PALETTES = [
-            [
-                { r: 255, g: 245, b: 248 },
-                { r: 252, g: 186, b: 204 },
-                { r: 236, g: 132, b: 162 },
-                { r: 205, g: 92,  b: 128 }
-            ],
-            [
-                { r: 255, g: 252, b: 248 },
-                { r: 250, g: 222, b: 208 },
-                { r: 242, g: 184, b: 196 },
-                { r: 222, g: 148, b: 168 }
-            ],
-            [
-                { r: 255, g: 240, b: 246 },
-                { r: 248, g: 164, b: 192 },
-                { r: 235, g: 112, b: 152 },
-                { r: 252, g: 204, b: 176 }
-            ]
+        const FALLING_CHARM_DATA = [
+            { symbol: '♥', color: '#ff9ebb', glow: '255, 158, 187', note: 'Endless Love & Warmth in 2027 ♥' },
+            { symbol: '✦', color: '#fde68a', glow: '253, 230, 138', note: 'Bright New Milestones Await You ✦' },
+            { symbol: '✉', color: '#fbcfe8', glow: '251, 207, 232', note: 'Secret Blessing: Happiness Always ♥' },
+            { symbol: '❀', color: '#fda4af', glow: '253, 164, 175', note: 'May Every Dream Bloom This Year ❀' },
+            { symbol: '♥', color: '#f472b6', glow: '244, 114, 182', note: 'You Are Cherished Every Day ♥' }
         ];
 
-        function drawCanvasHeart(x, y, size, rotation, fillStyle, strokeStyle = null, useGlyph = false) {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(rotation);
+        const PYRO_PALETTES = [
+            { primary: [255, 196, 214], secondary: [255, 240, 230], flash: '248, 175, 198' },
+            { primary: [248, 148, 182], secondary: [253, 224, 194], flash: '244, 143, 177' },
+            { primary: [253, 218, 186], secondary: [255, 182, 204], flash: '250, 204, 180' },
+            { primary: [238, 168, 224], secondary: [255, 236, 242], flash: '226, 152, 210' }
+        ];
 
-            if (useGlyph) {
-                ctx.font = `${Math.round(size * 1.65)}px "Inter", sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                if (fillStyle) {
-                    ctx.fillStyle = fillStyle;
-                    ctx.fillText('♥', 0, 0);
-                }
-                if (strokeStyle) {
-                    ctx.strokeStyle = strokeStyle;
-                    ctx.lineWidth = 0.6;
-                    ctx.strokeText('♡', 0, 0);
-                }
-                ctx.restore();
-                return;
-            }
-
-            ctx.beginPath();
-            const topCurveHeight = size * 0.3;
-            ctx.moveTo(0, topCurveHeight);
-            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
-            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
-            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
-            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
-            ctx.closePath();
-            if (fillStyle) {
-                ctx.fillStyle = fillStyle;
-                ctx.fill();
-            }
-            if (strokeStyle) {
-                ctx.strokeStyle = strokeStyle;
-                ctx.lineWidth = 0.7;
-                ctx.stroke();
-            }
-            ctx.restore();
-        }
-
+        // --- Procedural Web Audio API Engine (No External Sound Files) ---
         class SoundEngine {
             constructor() {
                 this.ctx = null;
             }
 
-            ensureContext() {
-                if (!app.audioEnabled) return false;
+            init() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtx) this.ctx = new AudioCtx();
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
                 }
                 if (this.ctx && this.ctx.state === 'suspended') {
-                    this.ctx.resume();
+                    this.ctx.resume().catch(() => {});
                 }
-                return !!this.ctx;
             }
 
-            playCelebrationReveal() {
-                if (!this.ensureContext()) return;
-                const now = this.ctx.currentTime;
+            playCelebrationChord() {
+                if (!app.audioEnabled) return;
+                this.init();
+                if (!this.ctx) return;
 
-                const oscPop = this.ctx.createOscillator();
-                const gainPop = this.ctx.createGain();
-                oscPop.type = 'sine';
-                oscPop.frequency.setValueAtTime(160, now);
-                oscPop.frequency.exponentialRampToValueAtTime(520, now + 0.045);
-                oscPop.frequency.exponentialRampToValueAtTime(90, now + 0.12);
-                gainPop.gain.setValueAtTime(0.35, now);
-                gainPop.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-                oscPop.connect(gainPop).connect(this.ctx.destination);
-                oscPop.start(now);
-                oscPop.stop(now + 0.15);
+                try {
+                    const now = this.ctx.currentTime;
 
-                const freqs = [261.63, 329.63, 392.00, 493.88, 587.33];
-                freqs.forEach((f, idx) => {
+                    // Soft champagne cork pop transient
+                    const popOsc = this.ctx.createOscillator();
+                    const popGain = this.ctx.createGain();
+                    popOsc.type = 'sine';
+                    popOsc.frequency.setValueAtTime(140, now);
+                    popOsc.frequency.exponentialRampToValueAtTime(520, now + 0.06);
+                    popOsc.frequency.exponentialRampToValueAtTime(90, now + 0.14);
+                    popGain.gain.setValueAtTime(0.22, now);
+                    popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    popOsc.connect(popGain);
+                    popGain.connect(this.ctx.destination);
+                    popOsc.start(now);
+                    popOsc.stop(now + 0.17);
+
+                    // Warm shimmer chord (Fmaj9 / Cmaj9 open voicing)
+                    const freqs = [261.63, 329.63, 392.0, 493.88, 587.33];
+                    freqs.forEach((f, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(f, now + idx * 0.045);
+
+                        gain.gain.setValueAtTime(0.0001, now + idx * 0.045);
+                        gain.gain.linearRampToValueAtTime(0.045, now + idx * 0.045 + 0.18);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4 + idx * 0.1);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now + idx * 0.045);
+                        osc.stop(now + 2.6 + idx * 0.1);
+                    });
+                } catch (_) {
+                    // Fail silently if browser blocks audio
+                }
+            }
+
+            playFireworkBurst(intensity = 1) {
+                if (!app.audioEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                try {
+                    const now = this.ctx.currentTime;
+                    const duration = 0.65;
+                    const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+                    }
+
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const filter = this.ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(950, now);
+                    filter.frequency.exponentialRampToValueAtTime(140, now + duration);
+
+                    const gain = this.ctx.createGain();
+                    gain.gain.setValueAtTime(0.14 * intensity, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    noise.start(now);
+                } catch (_) {
+                    // Fail silently
+                }
+            }
+
+            playChimeNote() {
+                if (!app.audioEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                try {
+                    const now = this.ctx.currentTime;
+                    const notes = [523.25, 659.25, 783.99, 987.77];
+                    const freq = notes[Math.floor(Math.random() * notes.length)];
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
-                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-                    osc.frequency.setValueAtTime(f, now + 0.05);
-                    gain.gain.setValueAtTime(0.0001, now + 0.05);
-                    gain.gain.linearRampToValueAtTime(0.045, now + 0.45 + idx * 0.06);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
-                    osc.connect(gain).connect(this.ctx.destination);
-                    osc.start(now + 0.05);
-                    osc.stop(now + 3.7);
-                });
-            }
-
-            playLaunch() {
-                if (!this.ensureContext()) return;
-                const now = this.ctx.currentTime;
-                const duration = 0.65;
-                const bufferSize = this.ctx.sampleRate * duration;
-                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.55));
-                }
-
-                const noise = this.ctx.createBufferSource();
-                noise.buffer = buffer;
-
-                const filter = this.ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(1100, now);
-                filter.frequency.exponentialRampToValueAtTime(2600, now + duration);
-                filter.Q.value = 6;
-
-                const gain = this.ctx.createGain();
-                gain.gain.setValueAtTime(0.04, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-                noise.connect(filter).connect(gain).connect(this.ctx.destination);
-                noise.start(now);
-            }
-
-            playExplosion(intensity = 1) {
-                if (!this.ensureContext()) return;
-                const now = this.ctx.currentTime;
-
-                const sub = this.ctx.createOscillator();
-                const subGain = this.ctx.createGain();
-                sub.type = 'sine';
-                sub.frequency.setValueAtTime(115 * intensity, now);
-                sub.frequency.exponentialRampToValueAtTime(28, now + 0.55);
-                subGain.gain.setValueAtTime(0.28 * intensity, now);
-                subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-                sub.connect(subGain).connect(this.ctx.destination);
-                sub.start(now);
-                sub.stop(now + 0.7);
-
-                const burstDur = 0.9;
-                const bufSize = Math.floor(this.ctx.sampleRate * burstDur);
-                const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
-                const ch = buf.getChannelData(0);
-                for (let i = 0; i < bufSize; i++) {
-                    ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2.2);
-                }
-                const noise = this.ctx.createBufferSource();
-                noise.buffer = buf;
-
-                const lp = this.ctx.createBiquadFilter();
-                lp.type = 'lowpass';
-                lp.frequency.setValueAtTime(950, now);
-                lp.frequency.exponentialRampToValueAtTime(180, now + burstDur);
-
-                const nGain = this.ctx.createGain();
-                nGain.gain.setValueAtTime(0.22 * intensity, now);
-                nGain.gain.exponentialRampToValueAtTime(0.001, now + burstDur);
-
-                noise.connect(lp).connect(nGain).connect(this.ctx.destination);
-                noise.start(now);
-
-                for (let c = 0; c < 6; c++) {
-                    const delay = 0.18 + Math.random() * 0.45;
-                    const crackOsc = this.ctx.createOscillator();
-                    const crackGain = this.ctx.createGain();
-                    crackOsc.type = 'square';
-                    crackOsc.frequency.setValueAtTime(1800 + Math.random() * 2200, now + delay);
-                    crackGain.gain.setValueAtTime(0.018 * intensity, now + delay);
-                    crackGain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.03);
-                    crackOsc.connect(crackGain).connect(this.ctx.destination);
-                    crackOsc.start(now + delay);
-                    crackOsc.stop(now + delay + 0.035);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.05, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.15);
+                } catch (_) {
+                    // Fail silently
                 }
             }
         }
 
         const sound = new SoundEngine();
 
-        function resizeScene() {
+        // --- Canvas Resize & Scene Setup ---
+        function resizeCanvas() {
             app.dpr = Math.min(window.devicePixelRatio || 1, 2);
             app.width = window.innerWidth;
             app.height = window.innerHeight;
-            canvas.width = app.width * app.dpr;
-            canvas.height = app.height * app.dpr;
+            canvas.width = Math.floor(app.width * app.dpr);
+            canvas.height = Math.floor(app.height * app.dpr);
             ctx.setTransform(app.dpr, 0, 0, app.dpr, 0, 0);
 
-            app.horizonY = app.height * 0.84;
+            app.horizonY = app.height * 0.82;
             buildStars();
             buildClouds();
             buildSkyline();
-            buildAmbientHearts();
+            if (app.ambientHearts.length === 0) {
+                initAmbientHearts();
+            }
         }
 
         function buildStars() {
-            const count = Math.min(Math.floor((app.width * app.horizonY) / 9000), 140);
             app.stars = [];
+            const count = Math.min(110, Math.floor((app.width * app.horizonY) / 9000));
             for (let i = 0; i < count; i++) {
                 app.stars.push({
                     x: Math.random() * app.width,
-                    y: Math.random() * (app.horizonY * 0.88),
-                    size: Math.random() * 1.5 + 0.5,
-                    alpha: Math.random() * 0.55 + 0.15,
+                    y: Math.random() * (app.horizonY * 0.78),
+                    size: Math.random() < 0.75 ? 1.1 : 1.8,
+                    alpha: 0.25 + Math.random() * 0.65,
                     phase: Math.random() * Math.PI * 2,
-                    speed: Math.random() * 0.025 + 0.008
+                    speed: 0.015 + Math.random() * 0.03
                 });
             }
         }
 
         function buildClouds() {
             app.clouds = [];
-            const cloudCount = 6;
-            for (let i = 0; i < cloudCount; i++) {
+            const count = 6;
+            for (let i = 0; i < count; i++) {
                 app.clouds.push({
-                    x: (app.width / cloudCount) * i + Math.random() * 120,
-                    y: app.horizonY * (0.18 + Math.random() * 0.42),
-                    rx: 130 + Math.random() * 140,
-                    ry: 32 + Math.random() * 28,
-                    vx: (Math.random() * 0.14 + 0.04) * (Math.random() > 0.5 ? 1 : -1)
+                    x: (app.width / count) * i + Math.random() * 80,
+                    y: app.horizonY * (0.16 + Math.random() * 0.42),
+                    rx: 110 + Math.random() * 140,
+                    ry: 28 + Math.random() * 32,
+                    vx: 0.08 + Math.random() * 0.12
                 });
             }
-        }
-
-        function buildAmbientHearts() {
-            const count = Math.min(Math.floor(app.width / 65), 22);
-            app.ambientHearts = [];
-            for (let i = 0; i < count; i++) {
-                app.ambientHearts.push(createAmbientHeart(Math.random() * app.horizonY));
-            }
-        }
-
-        function createAmbientHeart(startY = app.horizonY + 10) {
-            return {
-                x: Math.random() * app.width,
-                y: startY,
-                size: Math.random() * 6 + 5,
-                vy: -(Math.random() * 0.38 + 0.2),
-                vx: 0,
-                swayPhase: Math.random() * Math.PI * 2,
-                swaySpeed: Math.random() * 0.02 + 0.008,
-                rot: (Math.random() - 0.5) * 0.35,
-                alpha: Math.random() * 0.28 + 0.14,
-                warm: Math.random() > 0.45,
-                useGlyph: Math.random() > 0.45
-            };
         }
 
         function buildSkyline() {
             app.buildings = [];
-            let curX = -20;
-            while (curX < app.width + 40) {
-                const w = Math.floor(Math.random() * 52 + 34);
-                const h = Math.floor(Math.random() * (app.height * 0.19) + (app.height * 0.05));
-                const spire = Math.random() > 0.72 ? Math.floor(Math.random() * 26 + 10) : 0;
+            let x = -10;
+            while (x < app.width + 20) {
+                const w = 28 + Math.random() * 48;
+                const h = 45 + Math.random() * (app.height * 0.22);
                 const windows = [];
-
-                for (let wy = 10; wy < h - 10; wy += 11) {
-                    for (let wx = 7; wx < w - 8; wx += 9) {
-                        if (Math.random() > 0.68) {
+                const cols = Math.max(2, Math.floor((w - 8) / 9));
+                const rows = Math.max(3, Math.floor((h - 14) / 13));
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (Math.random() < 0.34) {
                             windows.push({
-                                rx: wx,
-                                ry: wy,
-                                warm: Math.random() > 0.42,
-                                flicker: Math.random() > 0.85,
-                                phase: Math.random() * Math.PI * 2
+                                rx: 5 + c * 9,
+                                ry: 8 + r * 13,
+                                lit: Math.random() > 0.2,
+                                roseTint: Math.random() > 0.45
                             });
                         }
                     }
                 }
-
-                app.buildings.push({ x: curX, w, h, spire, windows });
-                curX += w - Math.floor(Math.random() * 8);
+                app.buildings.push({
+                    x,
+                    w,
+                    h,
+                    spire: Math.random() < 0.22 ? 12 + Math.random() * 22 : 0,
+                    windows
+                });
+                x += w - 2;
             }
         }
 
-        function emitSparklerSparks(x, y, count = 4, burstSpeed = 1, includeHearts = true) {
+        function initAmbientHearts() {
+            app.ambientHearts = [];
+            const count = Math.min(26, Math.max(14, Math.floor(app.width / 48)));
+            for (let i = 0; i < count; i++) {
+                app.ambientHearts.push(createAmbientHeart(true));
+            }
+        }
+
+        function createAmbientHeart(randomY = false) {
+            return {
+                x: Math.random() * app.width,
+                y: randomY ? Math.random() * app.horizonY : app.horizonY + 20,
+                size: 5 + Math.random() * 7,
+                vy: -(0.22 + Math.random() * 0.38),
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.012 + Math.random() * 0.02,
+                alpha: 0.14 + Math.random() * 0.26,
+                useGlyph: Math.random() > 0.45,
+                glyph: Math.random() > 0.5 ? '♥' : '♡'
+            };
+        }
+
+        // --- Heart Rendering Helper ---
+        function drawCanvasHeart(x, y, size, rotation, fillStyle, strokeStyle, useGlyph = false, glyphChar = '♥') {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+
+            if (useGlyph) {
+                ctx.font = `${Math.max(8, Math.round(size * 2.1))}px "Inter", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = fillStyle;
+                ctx.fillText(glyphChar, 0, 0);
+            } else {
+                const s = size * 0.55;
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.65);
+                ctx.bezierCurveTo(-s * 1.4, -s * 0.35, -s * 0.75, -s * 1.45, 0, -s * 0.55);
+                ctx.bezierCurveTo(s * 0.75, -s * 1.45, s * 1.4, -s * 0.35, 0, s * 0.65);
+                ctx.closePath();
+                if (fillStyle) {
+                    ctx.fillStyle = fillStyle;
+                    ctx.fill();
+                }
+                if (strokeStyle) {
+                    ctx.strokeStyle = strokeStyle;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+        }
+
+        // --- Handheld Sparkler & Heart Trail Emitter ---
+        function emitSparklerSparks(x, y, count = 6, speedScale = 1, includeHearts = true) {
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const speed = (Math.random() * 2.2 + 0.4) * burstSpeed;
+                const speed = (0.7 + Math.random() * 2.8) * speedScale;
                 app.sparklerParticles.push({
                     x,
                     y,
-                    vx: Math.cos(angle) * speed + app.mouse.vx * 0.12,
-                    vy: Math.sin(angle) * speed + app.mouse.vy * 0.12 - 0.3,
+                    vx: Math.cos(angle) * speed + app.mouse.vx * 0.14,
+                    vy: Math.sin(angle) * speed + app.mouse.vy * 0.14 - 0.35,
                     life: 1,
-                    decay: Math.random() * 0.032 + 0.022,
-                    size: Math.random() * 1.9 + 0.7,
-                    branch: Math.random() > 0.72,
-                    roseTint: Math.random() > 0.45
+                    decay: 0.024 + Math.random() * 0.028,
+                    len: 3 + Math.random() * 6,
+                    forked: Math.random() < 0.28,
+                    rose: Math.random() < 0.55
                 });
             }
 
-            if (includeHearts && Math.random() > 0.28) {
+            if (includeHearts && Math.random() < 0.52) {
                 app.heartParticles.push({
-                    x: x + (Math.random() - 0.5) * 16,
-                    y: y + (Math.random() - 0.5) * 12,
-                    vx: (Math.random() - 0.5) * 0.9 + app.mouse.vx * 0.06,
-                    vy: -(Math.random() * 1.2 + 0.6),
-                    size: Math.random() * 6.5 + 5.0,
+                    x: x + (Math.random() - 0.5) * 14,
+                    y: y + (Math.random() - 0.5) * 14,
+                    vx: (Math.random() - 0.5) * 0.9 + app.mouse.vx * 0.08,
+                    vy: -(0.65 + Math.random() * 1.15),
+                    size: 5.5 + Math.random() * 5,
                     rot: (Math.random() - 0.5) * 0.5,
-                    rotSpeed: (Math.random() - 0.5) * 0.025,
-                    swayPhase: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.03,
                     life: 1,
-                    decay: Math.random() * 0.013 + 0.01,
-                    champagne: Math.random() > 0.55,
-                    useGlyph: Math.random() > 0.4
+                    decay: 0.015 + Math.random() * 0.012,
+                    champagne: Math.random() < 0.4,
+                    useGlyph: Math.random() < 0.65
                 });
             }
         }
 
-        function dissolveButtonToEmbers(rect) {
-            const centerX = rect.left + rect.width / 2;
-            const centerY = rect.top + rect.height / 2;
-            for (let i = 0; i < 105; i++) {
-                const px = rect.left + Math.random() * rect.width;
-                const py = rect.top + Math.random() * rect.height;
-                const angle = Math.atan2(py - centerY, px - centerX) + (Math.random() - 0.5) * 0.8;
-                const speed = Math.random() * 4.5 + 1.2;
-                app.sparklerParticles.push({
-                    x: px,
-                    y: py,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 1.4,
-                    life: 1.2,
-                    decay: Math.random() * 0.018 + 0.012,
-                    size: Math.random() * 2.4 + 1.0,
-                    branch: Math.random() > 0.6,
-                    roseTint: Math.random() > 0.35
-                });
-            }
-
-            for (let h = 0; h < 36; h++) {
-                const px = rect.left + Math.random() * rect.width;
-                const py = rect.top + Math.random() * rect.height;
-                const angle = Math.atan2(py - centerY, px - centerX) + (Math.random() - 0.5) * 0.6;
-                const speed = Math.random() * 2.8 + 0.7;
-                app.heartParticles.push({
-                    x: px,
-                    y: py,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 1.5,
-                    size: Math.random() * 7 + 5.5,
-                    rot: (Math.random() - 0.5) * 0.5,
-                    rotSpeed: (Math.random() - 0.5) * 0.03,
-                    swayPhase: Math.random() * Math.PI * 2,
-                    life: 1.25,
-                    decay: Math.random() * 0.01 + 0.008,
-                    champagne: Math.random() > 0.5,
-                    useGlyph: Math.random() > 0.4
-                });
-            }
-        }
-
+        // --- Pyrotechnic Rocket & Shell Physics ---
         class PyrotechnicRocket {
             constructor(targetX, targetY) {
-                this.x = app.width * (0.18 + Math.random() * 0.64);
-                this.y = app.horizonY;
+                this.x = targetX + (Math.random() - 0.5) * 90;
+                this.y = app.horizonY + 6;
                 this.targetX = targetX;
-                this.targetY = Math.min(targetY, app.horizonY - 90);
-
-                const dx = this.targetX - this.x;
-                const dy = this.targetY - this.y;
-                const flightFrames = 46 + Math.random() * 14;
-                const gravity = 0.095;
-
-                this.vx = dx / flightFrames;
-                this.vy = (dy - 0.5 * gravity * flightFrames * flightFrames) / flightFrames;
-                this.gravity = gravity;
+                this.targetY = targetY;
+                const dist = Math.hypot(targetX - this.x, targetY - this.y);
+                const flightFrames = Math.max(18, Math.min(32, dist / 16.5));
+                this.vx = (targetX - this.x) / flightFrames;
+                this.vy = (targetY - this.y) / flightFrames;
                 this.trail = [];
                 this.palette = PYRO_PALETTES[Math.floor(Math.random() * PYRO_PALETTES.length)];
-                this.heartShell = Math.random() > 0.45;
-                this.willow = !this.heartShell && Math.random() > 0.45;
+                this.heartFormation = Math.random() < 0.58;
                 this.exploded = false;
-
-                sound.playLaunch();
             }
 
             update() {
-                this.trail.push({ x: this.x, y: this.y });
-                if (this.trail.length > 12) this.trail.shift();
-
-                if (Math.random() > 0.35) {
-                    app.sparklerParticles.push({
-                        x: this.x + (Math.random() - 0.5) * 2,
-                        y: this.y,
-                        vx: (Math.random() - 0.5) * 0.6,
-                        vy: Math.random() * 1.2 + 0.4,
-                        life: 0.65,
-                        decay: 0.04,
-                        size: 1.2,
-                        branch: false,
-                        roseTint: true
-                    });
-                }
+                this.trail.push({ x: this.x, y: this.y, alpha: 1 });
+                if (this.trail.length > 14) this.trail.shift();
+                for (const t of this.trail) t.alpha *= 0.88;
 
                 this.x += this.vx;
                 this.y += this.vy;
-                this.vy += this.gravity;
 
-                if (this.vy >= -0.4 || Math.hypot(this.targetX - this.x, this.targetY - this.y) < 16) {
+                if (this.y <= this.targetY || Math.hypot(this.targetX - this.x, this.targetY - this.y) < 12) {
                     this.detonate();
                     this.exploded = true;
                 }
             }
 
             draw() {
-                ctx.save();
-                ctx.globalCompositeOperation = 'lighter';
                 for (let i = 0; i < this.trail.length; i++) {
-                    const pt = this.trail[i];
-                    const t = i / this.trail.length;
+                    const t = this.trail[i];
+                    const r = (i / this.trail.length) * 2.1;
+                    ctx.fillStyle = `rgba(255, 224, 232, ${t.alpha * 0.85})`;
                     ctx.beginPath();
-                    ctx.arc(pt.x, pt.y, t * 2.1, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 205, 222, ${t * 0.78})`;
+                    ctx.arc(t.x, t.y, r, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                ctx.restore();
             }
 
             detonate() {
-                const isMobile = app.width < 640;
-                const count = this.willow ? (isMobile ? 65 : 105) : (isMobile ? 75 : 120);
-                const maxSpeed = isMobile ? 4.4 : 6.2;
-
-                const leadColor = this.palette[1];
+                sound.playFireworkBurst(0.85);
                 app.skyFlash = {
                     alpha: 0.24,
                     x: this.x,
                     y: this.y,
-                    color: `${leadColor.r}, ${leadColor.g}, ${leadColor.b}`
+                    color: this.palette.flash
                 };
 
                 app.smokePuffs.push({
                     x: this.x,
                     y: this.y,
-                    radius: 18,
-                    alpha: 0.14,
-                    color: `${leadColor.r}, ${leadColor.g}, ${leadColor.b}`
+                    radius: 26,
+                    alpha: 0.22,
+                    color: this.palette.flash
                 });
 
-                if (this.heartShell) {
-                    const heartPoints = isMobile ? 76 : 112;
-                    const scale = isMobile ? 0.34 : 0.44;
-                    for (let i = 0; i < heartPoints; i++) {
-                        const t = (i / heartPoints) * Math.PI * 2;
+                const count = this.heartFormation ? 76 : 84;
+                for (let i = 0; i < count; i++) {
+                    let vx, vy;
+                    if (this.heartFormation) {
+                        const t = (i / count) * Math.PI * 2;
                         const hx = 16 * Math.pow(Math.sin(t), 3);
                         const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                        const jitter = 0.92 + Math.random() * 0.16;
-                        const color = this.palette[Math.floor(Math.random() * this.palette.length)];
-
-                        app.fireworkSparks.push({
-                            x: this.x,
-                            y: this.y,
-                            vx: hx * scale * jitter,
-                            vy: hy * scale * jitter,
-                            history: [],
-                            color,
-                            alpha: 1,
-                            decay: 0.011 + Math.random() * 0.005,
-                            drag: 0.958,
-                            gravity: 0.045,
-                            size: 2.1,
-                            twinkle: true,
-                            crackle: false
-                        });
+                        const scale = (0.19 + Math.random() * 0.045);
+                        vx = hx * scale;
+                        vy = hy * scale;
+                    } else {
+                        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.1;
+                        const speed = 1.6 + Math.random() * 3.2;
+                        vx = Math.cos(angle) * speed;
+                        vy = Math.sin(angle) * speed;
                     }
-                } else {
-                    for (let i = 0; i < count; i++) {
-                        const theta = Math.random() * Math.PI * 2;
-                        const phi = Math.acos(2 * Math.random() - 1);
-                        const shellSpeed = (0.35 + 0.65 * Math.sin(phi)) * (maxSpeed * (0.78 + Math.random() * 0.32));
 
-                        const color = this.palette[Math.floor(Math.random() * this.palette.length)];
-                        app.fireworkSparks.push({
-                            x: this.x,
-                            y: this.y,
-                            vx: Math.cos(theta) * shellSpeed,
-                            vy: Math.sin(theta) * shellSpeed,
-                            history: [],
-                            color,
-                            alpha: 1,
-                            decay: this.willow ? (0.0085 + Math.random() * 0.005) : (0.013 + Math.random() * 0.007),
-                            drag: this.willow ? 0.952 : 0.962,
-                            gravity: this.willow ? 0.052 : 0.072,
-                            size: this.willow ? 1.6 : 2.0,
-                            twinkle: Math.random() > 0.35,
-                            crackle: !this.willow && Math.random() > 0.84
-                        });
-                    }
+                    const rgb = i % 3 === 0 ? this.palette.secondary : this.palette.primary;
+                    app.fireworkSparks.push({
+                        x: this.x,
+                        y: this.y,
+                        prevX: this.x,
+                        prevY: this.y,
+                        vx,
+                        vy,
+                        rgb,
+                        life: 1,
+                        decay: 0.011 + Math.random() * 0.009,
+                        twinkle: Math.random() < 0.45
+                    });
                 }
 
-                sound.playExplosion(0.95);
+                // Sprinkle a few luminous heart particles at burst center
+                for (let h = 0; h < 6; h++) {
+                    app.heartParticles.push({
+                        x: this.x + (Math.random() - 0.5) * 24,
+                        y: this.y + (Math.random() - 0.5) * 24,
+                        vx: (Math.random() - 0.5) * 1.4,
+                        vy: -(0.4 + Math.random() * 1.1),
+                        size: 6 + Math.random() * 5,
+                        rot: (Math.random() - 0.5) * 0.4,
+                        vRot: (Math.random() - 0.5) * 0.025,
+                        life: 1,
+                        decay: 0.012,
+                        champagne: h % 2 === 0,
+                        useGlyph: true
+                    });
+                }
             }
         }
 
-        function spawnConfettiWave(amount = 85) {
-            const foils = [
-                { base: [238, 168, 184], spec: [255, 242, 246] },
-                { base: [248, 218, 206], spec: [255, 252, 250] },
-                { base: [224, 134, 158], spec: [255, 228, 236] },
-                { base: [240, 198, 165], spec: [255, 248, 235] }
-            ];
-
-            for (let i = 0; i < amount; i++) {
-                const foil = foils[Math.floor(Math.random() * foils.length)];
+        // --- 3D Tumbling Metallic Heart & Ribbon Confetti ---
+        function spawnConfettiBurst(count = 75) {
+            const colors = ['#f9a8d4', '#fbcfe8', '#fde68a', '#fda4af', '#f5d0fe', '#ffffff'];
+            for (let i = 0; i < count; i++) {
                 app.confetti.push({
                     x: Math.random() * app.width,
-                    y: -20 - Math.random() * (app.height * 0.45),
-                    vx: (Math.random() - 0.5) * 1.4,
-                    vy: Math.random() * 1.5 + 0.9,
-                    w: Math.random() * 7 + 5,
-                    h: Math.random() * 4 + 3,
-                    rotZ: Math.random() * Math.PI * 2,
-                    rotZSpeed: (Math.random() - 0.5) * 0.06,
-                    flipPhase: Math.random() * Math.PI * 2,
-                    flipSpeed: Math.random() * 0.09 + 0.04,
-                    swayPhase: Math.random() * Math.PI * 2,
-                    swaySpeed: Math.random() * 0.025 + 0.012,
-                    isHeart: Math.random() > 0.45,
-                    foil
+                    y: -20 - Math.random() * (app.height * 0.35),
+                    vx: (Math.random() - 0.5) * 2.1,
+                    vy: 2.1 + Math.random() * 2.6,
+                    size: 5 + Math.random() * 5.5,
+                    tilt: Math.random() * Math.PI * 2,
+                    vTilt: 0.06 + Math.random() * 0.09,
+                    sway: Math.random() * Math.PI * 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    isHeart: Math.random() < 0.65
                 });
             }
         }
 
+        // --- Render Sky, Clouds, Skyline & Harbor Water Reflections ---
         function drawSkyAndHorizon() {
             const skyGrad = ctx.createLinearGradient(0, 0, 0, app.horizonY);
-            skyGrad.addColorStop(0, '#140914');
-            skyGrad.addColorStop(0.55, '#241022');
-            skyGrad.addColorStop(1, '#180c18');
+            skyGrad.addColorStop(0, '#0c050d');
+            skyGrad.addColorStop(0.55, '#190a19');
+            skyGrad.addColorStop(1, '#2b1228');
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, app.width, app.horizonY);
 
-            const mistGrad = ctx.createRadialGradient(
-                app.width * 0.5, app.horizonY, 10,
-                app.width * 0.5, app.horizonY, app.width * 0.7
-            );
-            mistGrad.addColorStop(0, 'rgba(242, 158, 182, 0.14)');
-            mistGrad.addColorStop(0.5, 'rgba(235, 182, 152, 0.06)');
-            mistGrad.addColorStop(1, 'rgba(24, 12, 24, 0)');
-            ctx.fillStyle = mistGrad;
-            ctx.fillRect(0, 0, app.width, app.horizonY);
-
-            for (const c of app.clouds) {
-                c.x += c.vx;
-                if (c.x - c.rx > app.width + 60) c.x = -c.rx - 40;
-                if (c.x + c.rx < -60) c.x = app.width + c.rx + 40;
-
-                let flashBoost = 0;
-                if (app.skyFlash.alpha > 0.005) {
-                    const dist = Math.hypot(c.x - app.skyFlash.x, c.y - app.skyFlash.y);
-                    flashBoost = Math.max(0, 1 - dist / (app.width * 0.55)) * app.skyFlash.alpha * 0.85;
-                }
-
-                const cGrad = ctx.createRadialGradient(c.x, c.y, 8, c.x, c.y, c.rx);
-                const baseAlpha = 0.055 + flashBoost;
-                cGrad.addColorStop(0, `rgba(248, 175, 202, ${baseAlpha})`);
-                cGrad.addColorStop(0.6, `rgba(185, 105, 145, ${baseAlpha * 0.45})`);
-                cGrad.addColorStop(1, 'rgba(36, 16, 34, 0)');
-                ctx.save();
-                ctx.translate(c.x, c.y);
-                ctx.scale(1, c.ry / c.rx);
-                ctx.fillStyle = cGrad;
-                ctx.beginPath();
-                ctx.arc(0, 0, c.rx, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            if (app.skyFlash.alpha > 0.002) {
+            // Dynamic firework sky flash bloom
+            if (app.skyFlash.alpha > 0.005) {
                 const flashGrad = ctx.createRadialGradient(
-                    app.skyFlash.x, app.skyFlash.y, 5,
-                    app.skyFlash.x, app.skyFlash.y, Math.max(app.width, app.height) * 0.58
+                    app.skyFlash.x, app.skyFlash.y, 10,
+                    app.skyFlash.x, app.skyFlash.y, Math.max(app.width, app.height) * 0.65
                 );
                 flashGrad.addColorStop(0, `rgba(${app.skyFlash.color}, ${app.skyFlash.alpha})`);
                 flashGrad.addColorStop(1, `rgba(${app.skyFlash.color}, 0)`);
@@ -895,6 +798,7 @@
                 app.skyFlash.alpha *= 0.91;
             }
 
+            // Distant Twinkling Stars
             for (const s of app.stars) {
                 s.phase += s.speed;
                 const a = s.alpha * (0.6 + 0.4 * Math.sin(s.phase));
@@ -902,304 +806,165 @@
                 ctx.fillRect(s.x, s.y, s.size, s.size);
             }
 
+            // Occasional Rose-Champagne Shooting Stars streaking across the upper sky
+            for (let i = app.shootingStars.length - 1; i >= 0; i--) {
+                const st = app.shootingStars[i];
+                st.x += st.vx;
+                st.y += st.vy;
+                st.life -= 0.018;
+
+                if (st.life <= 0) {
+                    app.shootingStars.splice(i, 1);
+                    continue;
+                }
+
+                const tailX = st.x - st.vx * 12;
+                const tailY = st.y - st.vy * 12;
+                const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+                grad.addColorStop(0, `rgba(255, 245, 250, ${st.life})`);
+                grad.addColorStop(0.4, `rgba(252, 182, 206, ${st.life * 0.65})`);
+                grad.addColorStop(1, 'rgba(252, 182, 206, 0)');
+
+                ctx.save();
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(tailX, tailY);
+                ctx.stroke();
+
+                ctx.fillStyle = `rgba(255, 255, 255, ${st.life})`;
+                ctx.beginPath();
+                ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Atmospheric Smoke Puffs illuminated by fireworks
             for (let i = app.smokePuffs.length - 1; i >= 0; i--) {
-                const p = app.smokePuffs[i];
-                p.radius += 0.65;
-                p.alpha *= 0.975;
-                if (p.alpha <= 0.004) {
+                const sp = app.smokePuffs[i];
+                sp.radius += 0.45;
+                sp.alpha *= 0.965;
+                if (sp.alpha < 0.005) {
                     app.smokePuffs.splice(i, 1);
                     continue;
                 }
-                const sGrad = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.radius);
-                sGrad.addColorStop(0, `rgba(${p.color}, ${p.alpha})`);
-                sGrad.addColorStop(1, `rgba(${p.color}, 0)`);
-                ctx.fillStyle = sGrad;
+                const sg = ctx.createRadialGradient(sp.x, sp.y, 4, sp.x, sp.y, sp.radius);
+                sg.addColorStop(0, `rgba(${sp.color}, ${sp.alpha})`);
+                sg.addColorStop(1, `rgba(${sp.color}, 0)`);
+                ctx.fillStyle = sg;
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.arc(sp.x, sp.y, sp.radius, 0, Math.PI * 2);
                 ctx.fill();
             }
 
+            // Soft Drifting Twilight Clouds
+            for (const cl of app.clouds) {
+                cl.x += cl.vx;
+                if (cl.x - cl.rx > app.width) cl.x = -cl.rx;
+                const cg = ctx.createRadialGradient(cl.x, cl.y, 10, cl.x, cl.y, cl.rx);
+                const boost = app.skyFlash.alpha * 0.35;
+                cg.addColorStop(0, `rgba(92, 42, 78, ${0.14 + boost})`);
+                cg.addColorStop(1, 'rgba(92, 42, 78, 0)');
+                ctx.fillStyle = cg;
+                ctx.beginPath();
+                ctx.ellipse(cl.x, cl.y, cl.rx, cl.ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Subtle Background Floating Rose-Quartz Hearts
+            for (let i = 0; i < app.ambientHearts.length; i++) {
+                const ah = app.ambientHearts[i];
+                ah.sway += ah.swaySpeed;
+                ah.x += Math.sin(ah.sway) * 0.25;
+                ah.y += ah.vy;
+                if (ah.y < -20) {
+                    app.ambientHearts[i] = createAmbientHeart(false);
+                }
+                drawCanvasHeart(
+                    ah.x,
+                    ah.y,
+                    ah.size,
+                    Math.sin(ah.sway) * 0.18,
+                    `rgba(244, 158, 186, ${ah.alpha})`,
+                    null,
+                    ah.useGlyph,
+                    ah.glyph
+                );
+            }
+
+            // Twilight City Skyline Silhouette
             for (const b of app.buildings) {
                 const topY = app.horizonY - b.h;
-                ctx.fillStyle = '#0c050d';
-                ctx.fillRect(b.x, topY, b.w, b.h);
+                ctx.fillStyle = '#0c050c';
+                ctx.fillRect(b.x, topY, b.w, b.h + 2);
 
                 if (b.spire > 0) {
-                    ctx.fillRect(b.x + b.w * 0.5 - 1, topY - b.spire, 2, b.spire);
-                    ctx.fillStyle = 'rgba(251, 113, 133, 0.62)';
-                    ctx.fillRect(b.x + b.w * 0.5 - 1, topY - b.spire - 2, 2, 2);
-                    ctx.fillStyle = '#0c050d';
+                    ctx.fillRect(b.x + b.w * 0.48, topY - b.spire, 2, b.spire);
                 }
 
                 for (const win of b.windows) {
-                    let wAlpha = 0.42;
-                    if (win.flicker) {
-                        win.phase += 0.05;
-                        wAlpha = 0.25 + 0.25 * Math.sin(win.phase);
-                    }
-                    ctx.fillStyle = win.warm
-                        ? `rgba(255, 224, 195, ${wAlpha})`
-                        : `rgba(244, 194, 214, ${wAlpha * 0.72})`;
-                    ctx.fillRect(b.x + win.rx, topY + win.ry, 3, 4.5);
+                    if (!win.lit) continue;
+                    ctx.fillStyle = win.roseTint
+                        ? 'rgba(248, 188, 206, 0.28)'
+                        : 'rgba(253, 230, 198, 0.26)';
+                    ctx.fillRect(b.x + win.rx, topY + win.ry, 3.5, 5.5);
                 }
             }
 
+            // Harbor Water & Shimmering Reflections below Horizon
             const waterGrad = ctx.createLinearGradient(0, app.horizonY, 0, app.height);
-            waterGrad.addColorStop(0, '#120813');
-            waterGrad.addColorStop(1, '#070308');
+            waterGrad.addColorStop(0, '#130713');
+            waterGrad.addColorStop(1, '#080308');
             ctx.fillStyle = waterGrad;
             ctx.fillRect(0, app.horizonY, app.width, app.height - app.horizonY);
 
-            ctx.fillStyle = 'rgba(244, 172, 189, 0.18)';
-            ctx.fillRect(0, app.horizonY, app.width, 1);
-
-            const ambientWaterGrad = ctx.createRadialGradient(
-                app.width * 0.5, app.horizonY + 12, 6,
-                app.width * 0.5, app.horizonY + 28, app.width * 0.45
-            );
-            ambientWaterGrad.addColorStop(0, 'rgba(242, 166, 184, 0.09)');
-            ambientWaterGrad.addColorStop(0.6, 'rgba(235, 185, 145, 0.04)');
-            ambientWaterGrad.addColorStop(1, 'rgba(12, 5, 13, 0)');
-            ctx.fillStyle = ambientWaterGrad;
-            ctx.fillRect(0, app.horizonY, app.width, app.height - app.horizonY);
-
-            if (app.skyFlash.alpha > 0.01) {
-                const refGrad = ctx.createRadialGradient(
-                    app.skyFlash.x, app.horizonY + 18, 4,
-                    app.skyFlash.x, app.horizonY + 35, app.width * 0.38
-                );
-                refGrad.addColorStop(0, `rgba(${app.skyFlash.color}, ${app.skyFlash.alpha * 0.45})`);
-                refGrad.addColorStop(1, `rgba(${app.skyFlash.color}, 0)`);
-                ctx.fillStyle = refGrad;
-                ctx.fillRect(0, app.horizonY, app.width, app.height - app.horizonY);
+            // Horizontal water shimmer ripples
+            ctx.fillStyle = `rgba(244, 162, 190, ${0.06 + app.skyFlash.alpha * 0.25})`;
+            for (let y = app.horizonY + 6; y < app.height; y += 9) {
+                const rippleW = 30 + ((y * 17) % 90);
+                const rippleX = ((y * 53) % Math.max(1, app.width - rippleW));
+                ctx.fillRect(rippleX, y, rippleW, 1.2);
             }
         }
 
-        function updateAndDrawAmbientHearts() {
-            const multiplier = app.revealed ? 1.45 : 1;
-            for (let i = 0; i < app.ambientHearts.length; i++) {
-                const h = app.ambientHearts[i];
-                h.swayPhase += h.swaySpeed;
-
-                if (app.mouse.active) {
-                    const dx = h.x - app.mouse.x;
-                    const dy = h.y - app.mouse.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 120 && dist > 1) {
-                        const push = (1 - dist / 120) * 0.25;
-                        h.vx += (dx / dist) * push + app.mouse.vx * 0.012;
-                    }
-                }
-
-                h.vx *= 0.95;
-                h.x += h.vx + Math.sin(h.swayPhase) * 0.32;
-                h.y += h.vy * multiplier;
-
-                if (h.y < -25) {
-                    app.ambientHearts[i] = createAmbientHeart(app.horizonY + 12);
-                    continue;
-                }
-
-                const alpha = Math.min(0.46, h.alpha * (app.revealed ? 1.4 : 1));
-                const fill = h.warm
-                    ? `rgba(252, 188, 206, ${alpha})`
-                    : `rgba(250, 218, 202, ${alpha * 0.9})`;
-                const stroke = `rgba(255, 232, 240, ${alpha * 0.75})`;
-                drawCanvasHeart(h.x, h.y, h.size, h.rot + Math.sin(h.swayPhase) * 0.12, fill, stroke, h.useGlyph);
-            }
-        }
-
-        function updateAndDrawFireworks() {
-            for (let i = app.rockets.length - 1; i >= 0; i--) {
-                const r = app.rockets[i];
-                r.update();
-                r.draw();
-                if (r.exploded) app.rockets.splice(i, 1);
-            }
-
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
-
-            for (let i = app.fireworkSparks.length - 1; i >= 0; i--) {
-                const p = app.fireworkSparks[i];
-                p.history.push({ x: p.x, y: p.y });
-                if (p.history.length > 6) p.history.shift();
-
-                p.vx *= p.drag;
-                p.vy *= p.drag;
-                p.vy += p.gravity;
+        // --- Update & Draw Sparkler Cursor, Heart Trail & Wish Lanterns ---
+        function updateAndDrawSparklerCursor() {
+            // Sparkler Embers
+            for (let i = app.sparklerParticles.length - 1; i >= 0; i--) {
+                const p = app.sparklerParticles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.alpha -= p.decay;
+                p.vy += 0.055; // Gravity
+                p.vx *= 0.97;
+                p.life -= p.decay;
 
-                if (p.crackle && p.alpha < 0.38 && p.alpha > 0.34) {
-                    p.crackle = false;
-                    for (let k = 0; k < 4; k++) {
-                        const a = Math.random() * Math.PI * 2;
-                        app.sparklerParticles.push({
-                            x: p.x,
-                            y: p.y,
-                            vx: Math.cos(a) * 1.8,
-                            vy: Math.sin(a) * 1.8,
-                            life: 0.55,
-                            decay: 0.045,
-                            size: 1.3,
-                            branch: false
-                        });
-                    }
-                }
-
-                if (p.alpha <= 0) {
-                    app.fireworkSparks.splice(i, 1);
-                    continue;
-                }
-
-                const drawAlpha = p.twinkle ? p.alpha * (0.65 + Math.random() * 0.35) : p.alpha;
-                const { r, g, b } = p.color;
-
-                if (p.history.length > 1) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.history[0].x, p.history[0].y);
-                    for (let h = 1; h < p.history.length; h++) {
-                        ctx.lineTo(p.history[h].x, p.history[h].y);
-                    }
-                    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${drawAlpha * 0.55})`;
-                    ctx.lineWidth = p.size * 0.85;
-                    ctx.stroke();
-                }
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${drawAlpha})`;
-                ctx.fill();
-            }
-
-            ctx.restore();
-        }
-
-        function updateAndDrawConfetti() {
-            if (!app.revealed) return;
-
-            if (app.confetti.length < 75 && Math.random() > 0.72) {
-                spawnConfettiWave(2);
-            }
-
-            for (let i = app.confetti.length - 1; i >= 0; i--) {
-                const c = app.confetti[i];
-                c.swayPhase += c.swaySpeed;
-                c.flipPhase += c.flipSpeed;
-                c.rotZ += c.rotZSpeed;
-
-                if (app.mouse.active) {
-                    const dx = c.x - app.mouse.x;
-                    const dy = c.y - app.mouse.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 110 && dist > 1) {
-                        const force = (1 - dist / 110) * 0.45;
-                        c.vx += (dx / dist) * force + app.mouse.vx * 0.025;
-                        c.vy += (dy / dist) * force * 0.6 + app.mouse.vy * 0.02;
-                        c.flipSpeed += 0.015;
-                    }
-                }
-
-                c.vx *= 0.96;
-                c.vy = Math.min(c.vy * 0.98 + 0.025, 2.3);
-                c.flipSpeed = Math.max(0.04, c.flipSpeed * 0.98);
-
-                c.x += c.vx + Math.sin(c.swayPhase) * 0.65;
-                c.y += c.vy;
-
-                if (c.y > app.height + 20) {
-                    app.confetti.splice(i, 1);
-                    continue;
-                }
-
-                const flipScale = Math.cos(c.flipPhase);
-                const specular = Math.pow(Math.abs(flipScale), 3);
-                const r = Math.round(c.foil.base[0] + (c.foil.spec[0] - c.foil.base[0]) * specular);
-                const g = Math.round(c.foil.base[1] + (c.foil.spec[1] - c.foil.base[1]) * specular);
-                const b = Math.round(c.foil.base[2] + (c.foil.spec[2] - c.foil.base[2]) * specular);
-
-                ctx.save();
-                ctx.translate(c.x, c.y);
-                ctx.rotate(c.rotZ);
-                ctx.scale(1, Math.max(0.15, Math.abs(flipScale)));
-                ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-                if (c.isHeart) {
-                    ctx.font = `${Math.round(c.w * 1.5)}px "Inter", sans-serif`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText('♥', 0, 0);
-                } else {
-                    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-                }
-                ctx.restore();
-            }
-        }
-
-        function updateAndDrawSparklerCursor() {
-            if (app.mouse.active) {
-                const speed = Math.hypot(app.mouse.vx, app.mouse.vy);
-                const sparkCount = Math.min(10, 3 + Math.floor(speed * 0.35));
-                emitSparklerSparks(app.mouse.x, app.mouse.y, sparkCount, 1 + Math.min(speed * 0.03, 1.2), true);
-            }
-
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
-
-            for (let i = app.sparklerParticles.length - 1; i >= 0; i--) {
-                const s = app.sparklerParticles[i];
-                const prevX = s.x;
-                const prevY = s.y;
-
-                s.vx *= 0.94;
-                s.vy *= 0.94;
-                s.vy += 0.085;
-                s.x += s.vx;
-                s.y += s.vy;
-                s.life -= s.decay;
-
-                if (s.life <= 0) {
+                if (p.life <= 0) {
                     app.sparklerParticles.splice(i, 1);
                     continue;
                 }
 
-                let colorStr;
-                if (s.life > 0.72) {
-                    colorStr = `rgba(255, 248, 252, ${s.life})`;
-                } else if (s.life > 0.35) {
-                    colorStr = s.roseTint
-                        ? `rgba(252, 184, 206, ${s.life})`
-                        : `rgba(252, 214, 178, ${s.life})`;
-                } else {
-                    colorStr = `rgba(225, 112, 146, ${s.life * 1.4})`;
-                }
-
+                const alpha = Math.max(0, p.life);
+                ctx.strokeStyle = p.rose
+                    ? `rgba(255, 192, 214, ${alpha})`
+                    : `rgba(255, 240, 224, ${alpha})`;
+                ctx.lineWidth = 1.35;
                 ctx.beginPath();
-                ctx.moveTo(prevX, prevY);
-                ctx.lineTo(s.x, s.y);
-                ctx.strokeStyle = colorStr;
-                ctx.lineWidth = s.size;
-                ctx.stroke();
-
-                if (s.branch && s.life > 0.45) {
-                    ctx.beginPath();
-                    ctx.moveTo(s.x, s.y);
-                    ctx.lineTo(s.x + s.vy * 1.6, s.y - s.vx * 1.6);
-                    ctx.strokeStyle = `rgba(255, 224, 236, ${s.life * 0.7})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2);
+                if (p.forked && p.life > 0.45) {
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p.x + p.vy * 1.4, p.y - p.vx * 1.4);
                 }
+                ctx.stroke();
             }
 
+            // Floating Cursor & Burst Hearts
             for (let i = app.heartParticles.length - 1; i >= 0; i--) {
                 const hp = app.heartParticles[i];
-                hp.swayPhase += 0.06;
-                hp.vx *= 0.96;
-                hp.vy *= 0.985;
-                hp.x += hp.vx + Math.sin(hp.swayPhase) * 0.35;
+                hp.x += hp.vx;
                 hp.y += hp.vy;
-                hp.rot += hp.rotSpeed;
+                hp.rot += hp.vRot;
                 hp.life -= hp.decay;
 
                 if (hp.life <= 0) {
@@ -1207,7 +972,7 @@
                     continue;
                 }
 
-                const alpha = Math.min(0.82, hp.life * 0.82);
+                const alpha = Math.max(0, hp.life);
                 const fill = hp.champagne
                     ? `rgba(252, 216, 204, ${alpha * 0.72})`
                     : `rgba(252, 165, 194, ${alpha * 0.8})`;
@@ -1215,17 +980,55 @@
                 drawCanvasHeart(hp.x, hp.y, hp.size, hp.rot, fill, stroke, hp.useGlyph);
             }
 
-            if (app.mouse.active) {
-                const halo = ctx.createRadialGradient(
-                    app.mouse.x, app.mouse.y, 0,
-                    app.mouse.x, app.mouse.y, 34
+            // Update & Draw Glowing Wish Heart Lanterns released via "Send a Wish ♥"
+            for (let i = app.wishLanterns.length - 1; i >= 0; i--) {
+                const wl = app.wishLanterns[i];
+                wl.sway += 0.03;
+                wl.x += Math.sin(wl.sway) * 0.65;
+                wl.y += wl.vy;
+                wl.alpha = Math.min(1, wl.alpha + 0.03);
+
+                if (wl.y < -40) {
+                    app.wishLanterns.splice(i, 1);
+                    continue;
+                }
+
+                const aura = ctx.createRadialGradient(wl.x, wl.y, 2, wl.x, wl.y, 32);
+                aura.addColorStop(0, `rgba(255, 224, 236, ${0.55 * wl.alpha})`);
+                aura.addColorStop(0.5, `rgba(244, 143, 177, ${0.22 * wl.alpha})`);
+                aura.addColorStop(1, 'rgba(244, 143, 177, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(wl.x, wl.y, 32, 0, Math.PI * 2);
+                ctx.fill();
+
+                drawCanvasHeart(
+                    wl.x,
+                    wl.y,
+                    13,
+                    Math.sin(wl.sway) * 0.14,
+                    `rgba(255, 210, 226, ${0.9 * wl.alpha})`,
+                    `rgba(255, 250, 252, ${wl.alpha})`,
+                    false
                 );
-                halo.addColorStop(0, 'rgba(255, 248, 252, 0.95)');
-                halo.addColorStop(0.28, 'rgba(252, 182, 206, 0.48)');
-                halo.addColorStop(1, 'rgba(225, 112, 146, 0)');
+
+                if (wl.label) {
+                    ctx.font = '500 10px "Inter", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = `rgba(255, 235, 242, ${0.82 * wl.alpha})`;
+                    ctx.fillText(wl.label, wl.x, wl.y + 22);
+                }
+            }
+
+            // Draw Handheld Sparkler White-Hot Tip & Soft Rose-Champagne Halo at Cursor
+            if (app.mouse.active && app.mouse.x > 0 && app.mouse.y > 0) {
+                const halo = ctx.createRadialGradient(app.mouse.x, app.mouse.y, 1, app.mouse.x, app.mouse.y, 26);
+                halo.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+                halo.addColorStop(0.28, 'rgba(255, 200, 220, 0.55)');
+                halo.addColorStop(1, 'rgba(255, 160, 195, 0)');
                 ctx.fillStyle = halo;
                 ctx.beginPath();
-                ctx.arc(app.mouse.x, app.mouse.y, 34, 0, Math.PI * 2);
+                ctx.arc(app.mouse.x, app.mouse.y, 26, 0, Math.PI * 2);
                 ctx.fill();
 
                 ctx.fillStyle = '#ffffff';
@@ -1233,128 +1036,260 @@
                 ctx.arc(app.mouse.x, app.mouse.y, 2.2, 0, Math.PI * 2);
                 ctx.fill();
             }
-
-            ctx.restore();
         }
 
-        function animate(timestamp) {
+        // --- Update & Draw Pyrotechnics & Confetti ---
+        function updateAndDrawPyrotechnics() {
+            for (let i = app.rockets.length - 1; i >= 0; i--) {
+                const r = app.rockets[i];
+                r.update();
+                r.draw();
+                if (r.exploded) {
+                    app.rockets.splice(i, 1);
+                }
+            }
+
+            for (let i = app.fireworkSparks.length - 1; i >= 0; i--) {
+                const s = app.fireworkSparks[i];
+                s.prevX = s.x;
+                s.prevY = s.y;
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.032; // Gravity
+                s.vx *= 0.975;
+                s.vy *= 0.975;
+                s.life -= s.decay;
+
+                if (s.life <= 0) {
+                    app.fireworkSparks.splice(i, 1);
+                    continue;
+                }
+
+                const twinkleAlpha = s.twinkle && Math.random() < 0.35 ? 0.35 : 1;
+                const alpha = Math.max(0, s.life * twinkleAlpha);
+                ctx.strokeStyle = `rgba(${s.rgb[0]}, ${s.rgb[1]}, ${s.rgb[2]}, ${alpha})`;
+                ctx.lineWidth = 1.65;
+                ctx.beginPath();
+                ctx.moveTo(s.prevX, s.prevY);
+                ctx.lineTo(s.x, s.y);
+                ctx.stroke();
+            }
+
+            // 3D Tumbling Confetti disturbed by cursor air currents
+            for (let i = app.confetti.length - 1; i >= 0; i--) {
+                const c = app.confetti[i];
+                c.sway += 0.035;
+                c.tilt += c.vTilt;
+                c.x += c.vx + Math.sin(c.sway) * 0.55;
+                c.y += c.vy;
+
+                // Subtle cursor air-wake disturbance
+                if (app.mouse.active) {
+                    const dx = c.x - app.mouse.x;
+                    const dy = c.y - app.mouse.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 75 && dist > 1) {
+                        c.x += (dx / dist) * 1.4;
+                        c.y += (dy / dist) * 0.8;
+                    }
+                }
+
+                if (c.y > app.height + 24) {
+                    if (app.revealed) {
+                        c.y = -16;
+                        c.x = Math.random() * app.width;
+                    } else {
+                        app.confetti.splice(i, 1);
+                        continue;
+                    }
+                }
+
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.scale(1, Math.max(0.22, Math.abs(Math.cos(c.tilt))));
+                if (c.isHeart) {
+                    drawCanvasHeart(0, 0, c.size, Math.sin(c.sway) * 0.3, c.color, null, false);
+                } else {
+                    ctx.fillStyle = c.color;
+                    ctx.fillRect(-c.size * 0.5, -c.size * 0.3, c.size, c.size * 0.6);
+                }
+                ctx.restore();
+            }
+        }
+
+        // --- Interactive Falling Keepsake Charms & Floating Blessing Notes ---
+        function spawnFallingCharm() {
+            const item = FALLING_CHARM_DATA[Math.floor(Math.random() * FALLING_CHARM_DATA.length)];
+            app.fallingCharms.push({
+                x: app.width * (0.1 + Math.random() * 0.8),
+                y: -28,
+                vy: 1.35 + Math.random() * 1.15,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.03 + Math.random() * 0.02,
+                size: 20,
+                pulse: Math.random() * Math.PI * 2,
+                item
+            });
+        }
+
+        function updateAndDrawFallingCharms() {
+            for (let i = app.fallingCharms.length - 1; i >= 0; i--) {
+                const fc = app.fallingCharms[i];
+                fc.sway += fc.swaySpeed;
+                fc.pulse += 0.08;
+                fc.x += Math.sin(fc.sway) * 0.85;
+                fc.y += fc.vy;
+
+                if (fc.y > app.height + 36) {
+                    app.fallingCharms.splice(i, 1);
+                    continue;
+                }
+
+                const glowRadius = 24 + Math.sin(fc.pulse) * 4;
+                const aura = ctx.createRadialGradient(fc.x, fc.y, 2, fc.x, fc.y, glowRadius);
+                aura.addColorStop(0, `rgba(${fc.item.glow}, 0.55)`);
+                aura.addColorStop(0.55, `rgba(${fc.item.glow}, 0.18)`);
+                aura.addColorStop(1, `rgba(${fc.item.glow}, 0)`);
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(fc.x, fc.y, glowRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(fc.x, fc.y);
+                ctx.rotate(Math.sin(fc.sway) * 0.22);
+                ctx.font = '600 20px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = fc.item.color;
+                ctx.shadowColor = `rgba(${fc.item.glow}, 0.9)`;
+                ctx.shadowBlur = 10;
+                ctx.fillText(fc.item.symbol, 0, 0);
+                ctx.restore();
+            }
+
+            // Floating blessing text cards revealed when a falling charm is clicked/tapped
+            for (let i = app.floatingNotes.length - 1; i >= 0; i--) {
+                const fn = app.floatingNotes[i];
+                fn.y -= 0.75;
+                fn.life -= 0.0085;
+                if (fn.life <= 0) {
+                    app.floatingNotes.splice(i, 1);
+                    continue;
+                }
+
+                const alpha = Math.min(1, fn.life * 1.6);
+                ctx.save();
+                ctx.font = '500 13px "Playfair Display", serif';
+                const textW = ctx.measureText(fn.text).width;
+                const boxW = Math.min(app.width - 24, textW + 28);
+                const boxH = 32;
+                const clampedX = Math.max(boxW / 2 + 12, Math.min(app.width - boxW / 2 - 12, fn.x));
+
+                ctx.fillStyle = `rgba(34, 12, 32, ${0.86 * alpha})`;
+                ctx.strokeStyle = `rgba(255, 196, 216, ${0.75 * alpha})`;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.roundRect(clampedX - boxW / 2, fn.y - boxH / 2, boxW, boxH, 16);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = `rgba(255, 238, 245, ${alpha})`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(fn.text, clampedX, fn.y);
+                ctx.restore();
+            }
+        }
+
+        // --- Main Animation Loop ---
+        function animate(timestamp = 0) {
+            ctx.clearRect(0, 0, app.width, app.height);
+
             drawSkyAndHorizon();
-            updateAndDrawAmbientHearts();
-            updateAndDrawFireworks();
-            updateAndDrawConfetti();
+            updateAndDrawPyrotechnics();
+            updateAndDrawFallingCharms();
             updateAndDrawSparklerCursor();
 
-            if (app.revealed && timestamp - app.autoShowTimer > 1850) {
+            // Choreographed fireworks display after Celebrate 2027 is clicked
+            if (app.revealed && timestamp - app.autoShowTimer > 950) {
                 app.autoShowTimer = timestamp;
                 const tx = app.width * (0.16 + Math.random() * 0.68);
                 const ty = app.horizonY * (0.18 + Math.random() * 0.34);
                 app.rockets.push(new PyrotechnicRocket(tx, ty));
             }
 
+            // Spawn clickable falling keepsake charms periodically
+            if (timestamp - app.charmSpawnTimer > (app.revealed ? 1700 : 2800)) {
+                app.charmSpawnTimer = timestamp;
+                if (app.fallingCharms.length < 7) {
+                    spawnFallingCharm();
+                }
+            }
+
+            // Periodic Shooting Star across the twilight sky
+            if (timestamp - app.shootingStarTimer > 2200) {
+                app.shootingStarTimer = timestamp;
+                if (Math.random() > 0.25) {
+                    const fromLeft = Math.random() > 0.4;
+                    app.shootingStars.push({
+                        x: fromLeft ? Math.random() * (app.width * 0.5) : app.width * (0.5 + Math.random() * 0.5),
+                        y: Math.random() * (app.horizonY * 0.35),
+                        vx: fromLeft ? (8.5 + Math.random() * 4) : -(8.5 + Math.random() * 4),
+                        vy: 3.4 + Math.random() * 2.2,
+                        life: 1
+                    });
+                }
+            }
+
+            // Decay cursor velocity smoothly
             app.mouse.vx *= 0.8;
             app.mouse.vy *= 0.8;
 
             requestAnimationFrame(animate);
         }
 
+        // --- Magnetic Button Hover & Pointer Tracking ---
         const celebrateBtn = document.getElementById('celebrateBtn');
         const triggerWrapper = document.getElementById('triggerWrapper');
         const revealContainer = document.getElementById('revealContainer');
         const bottomActions = document.getElementById('bottomActions');
 
-        function triggerNewYearCelebration() {
-            if (app.revealed) return;
-            app.revealed = true;
-
-            const btnRect = celebrateBtn.getBoundingClientRect();
-            dissolveButtonToEmbers(btnRect);
-            triggerWrapper.style.opacity = '0';
-            triggerWrapper.style.pointerEvents = 'none';
-            setTimeout(() => {
-                triggerWrapper.classList.add('hidden');
-            }, 500);
-
-            sound.playCelebrationReveal();
-
-            const salvoCoords = [
-                { x: app.width * 0.25, y: app.horizonY * 0.32, delay: 80 },
-                { x: app.width * 0.75, y: app.horizonY * 0.30, delay: 220 },
-                { x: app.width * 0.50, y: app.horizonY * 0.22, delay: 420 },
-                { x: app.width * 0.36, y: app.horizonY * 0.28, delay: 680 },
-                { x: app.width * 0.64, y: app.horizonY * 0.26, delay: 850 }
-            ];
-            salvoCoords.forEach(s => {
-                setTimeout(() => {
-                    app.rockets.push(new PyrotechnicRocket(s.x, s.y));
-                }, s.delay);
-            });
-
-            setTimeout(() => {
-                spawnConfettiWave(110);
-            }, 450);
-
-            setTimeout(() => {
-                revealContainer.classList.add('is-visible');
-                revealContainer.style.pointerEvents = 'auto';
-                bottomActions.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-            }, 550);
-        }
-
-        function replayCelebration() {
-            app.revealed = false;
-            app.confetti = [];
-            revealContainer.classList.remove('is-visible');
-            revealContainer.style.pointerEvents = 'none';
-            bottomActions.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-
-            setTimeout(() => {
-                triggerWrapper.classList.remove('hidden');
-                celebrateBtn.style.transform = 'translate(0px, 0px)';
-                requestAnimationFrame(() => {
-                    triggerWrapper.style.opacity = '1';
-                    triggerWrapper.style.pointerEvents = 'auto';
-                });
-            }, 450);
-        }
-
-        function updateMagneticButton(clientX, clientY) {
-            if (app.revealed) return;
-            const rect = celebrateBtn.getBoundingClientRect();
-            const btnCenterX = rect.left + rect.width / 2;
-            const btnCenterY = rect.top + rect.height / 2;
-            const dx = clientX - btnCenterX;
-            const dy = clientY - btnCenterY;
-            const distance = Math.hypot(dx, dy);
-            const magnetRadius = 150;
-
-            if (distance < magnetRadius) {
-                const pull = (1 - distance / magnetRadius) * 0.34;
-                celebrateBtn.style.transform = `translate(${dx * pull}px, ${dy * pull}px)`;
-            } else {
-                celebrateBtn.style.transform = 'translate(0px, 0px)';
-            }
-        }
-
-        function handlePointerMove(x, y) {
+        function handlePointerMove(clientX, clientY) {
             if (app.mouse.prevX !== -999) {
-                app.mouse.vx = x - app.mouse.prevX;
-                app.mouse.vy = y - app.mouse.prevY;
+                app.mouse.vx = clientX - app.mouse.prevX;
+                app.mouse.vy = clientY - app.mouse.prevY;
             }
-            app.mouse.prevX = x;
-            app.mouse.prevY = y;
-            app.mouse.x = x;
-            app.mouse.y = y;
+            app.mouse.x = clientX;
+            app.mouse.y = clientY;
+            app.mouse.prevX = clientX;
+            app.mouse.prevY = clientY;
             app.mouse.active = true;
 
-            updateMagneticButton(x, y);
+            emitSparklerSparks(clientX, clientY, 4, 1, true);
+
+            if (!app.revealed) {
+                const rect = celebrateBtn.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const dx = clientX - cx;
+                const dy = clientY - cy;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 170) {
+                    const pull = (1 - dist / 170) * 12;
+                    celebrateBtn.style.transform = `translate(${(dx / (dist || 1)) * pull}px, ${(dy / (dist || 1)) * pull}px)`;
+                } else {
+                    celebrateBtn.style.transform = 'translate(0px, 0px)';
+                }
+            }
         }
 
         window.addEventListener('mousemove', (e) => {
             handlePointerMove(e.clientX, e.clientY);
-        });
+        }, { passive: true });
 
         window.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) {
+            if (e.touches && e.touches.length > 0) {
                 const t = e.touches[0];
                 handlePointerMove(t.clientX, t.clientY);
             }
@@ -1362,89 +1297,242 @@
 
         window.addEventListener('touchend', () => {
             app.mouse.active = false;
-            if (!app.revealed) celebrateBtn.style.transform = 'translate(0px, 0px)';
+            app.mouse.prevX = -999;
+            app.mouse.prevY = -999;
         }, { passive: true });
 
-        window.addEventListener('mouseleave', () => {
-            app.mouse.active = false;
-            if (!app.revealed) celebrateBtn.style.transform = 'translate(0px, 0px)';
-        });
-
+        // Click/Tap anywhere on the sky to catch falling charms or launch a firework
         canvas.addEventListener('pointerdown', (e) => {
-            handlePointerMove(e.clientX, e.clientY);
-            emitSparklerSparks(e.clientX, e.clientY, 16, 1.8);
-            app.rockets.push(new PyrotechnicRocket(e.clientX, e.clientY));
+            sound.init();
+            emitSparklerSparks(e.clientX, e.clientY, 14, 1.4, true);
+
+            // Check if user tapped/clicked a falling keepsake charm
+            for (let i = app.fallingCharms.length - 1; i >= 0; i--) {
+                const fc = app.fallingCharms[i];
+                if (Math.hypot(e.clientX - fc.x, e.clientY - fc.y) < 38) {
+                    sound.playChimeNote();
+                    emitSparklerSparks(fc.x, fc.y, 28, 1.9, true);
+                    for (let h = 0; h < 8; h++) {
+                        app.heartParticles.push({
+                            x: fc.x,
+                            y: fc.y,
+                            vx: (Math.random() - 0.5) * 2.6,
+                            vy: -(0.8 + Math.random() * 1.8),
+                            size: 6 + Math.random() * 5,
+                            rot: (Math.random() - 0.5) * 0.5,
+                            vRot: (Math.random() - 0.5) * 0.03,
+                            life: 1,
+                            decay: 0.014,
+                            champagne: h % 2 === 0,
+                            useGlyph: true
+                        });
+                    }
+                    app.floatingNotes.push({
+                        x: fc.x,
+                        y: fc.y - 10,
+                        text: fc.item.note,
+                        life: 1
+                    });
+                    if (app.revealed) {
+                        app.rockets.push(new PyrotechnicRocket(fc.x, Math.max(80, fc.y - 90)));
+                    }
+                    app.fallingCharms.splice(i, 1);
+                    return;
+                }
+            }
+
+            if (app.revealed) {
+                const ty = Math.min(e.clientY, app.horizonY * 0.65);
+                app.rockets.push(new PyrotechnicRocket(e.clientX, ty));
+            }
         });
 
-        celebrateBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            triggerNewYearCelebration();
-        });
+        // --- Trigger Celebration Reveal ---
+        function triggerCelebration() {
+            if (app.revealed) return;
+            app.revealed = true;
+            app.autoShowTimer = performance.now();
 
-        let toastTimer;
-        function showToast(message) {
+            sound.playCelebrationChord();
+
+            const rect = celebrateBtn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            // Dissolve button into golden-rose embers & floating hearts
+            emitSparklerSparks(cx, cy, 48, 2.2, true);
+            for (let i = 0; i < 18; i++) {
+                app.heartParticles.push({
+                    x: cx + (Math.random() - 0.5) * rect.width * 0.8,
+                    y: cy + (Math.random() - 0.5) * 20,
+                    vx: (Math.random() - 0.5) * 2.8,
+                    vy: -(1.2 + Math.random() * 2.4),
+                    size: 7 + Math.random() * 6,
+                    rot: (Math.random() - 0.5) * 0.5,
+                    vRot: (Math.random() - 0.5) * 0.03,
+                    life: 1,
+                    decay: 0.011,
+                    champagne: i % 2 === 0,
+                    useGlyph: true
+                });
+            }
+
+            triggerWrapper.style.opacity = '0';
+            triggerWrapper.style.pointerEvents = 'none';
+            celebrateBtn.style.pointerEvents = 'none';
+
+            // Launch opening salvo of 4 synchronized rockets
+            const salvoX = [0.22, 0.42, 0.58, 0.78];
+            salvoX.forEach((ratio, idx) => {
+                setTimeout(() => {
+                    app.rockets.push(
+                        new PyrotechnicRocket(
+                            app.width * ratio,
+                            app.horizonY * (0.2 + (idx % 2) * 0.12)
+                        )
+                    );
+                }, idx * 90);
+            });
+
+            spawnConfettiBurst(85);
+            spawnFallingCharm();
+            setTimeout(spawnFallingCharm, 550);
+
+            setTimeout(() => {
+                revealContainer.classList.add('is-visible');
+                bottomActions.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                bottomActions.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }, 140);
+        }
+
+        celebrateBtn.addEventListener('click', triggerCelebration);
+
+        // --- UI Controls, Clipboard & Personalization ---
+        let toastTimeout = null;
+        function showToast(text) {
             const toast = document.getElementById('toast');
-            document.getElementById('toastText').textContent = message;
+            document.getElementById('toastText').textContent = text;
             toast.classList.remove('opacity-0', '-translate-y-2');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', '-translate-y-2');
             }, 2400);
         }
 
-        function copyText(text, label) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
+        function copyText(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
             try {
                 document.execCommand('copy');
-                showToast(label);
-            } catch (err) {
-                showToast('Unable to copy text');
+                showToast(successMsg);
+            } catch (_) {
+                showToast('Unable to copy automatically');
             }
-            document.body.removeChild(ta);
+            document.body.removeChild(textarea);
         }
 
         document.getElementById('copyGreetingBtn').addEventListener('click', () => {
             const msg = document.getElementById('greetingMessage').textContent.trim();
             const sender = document.getElementById('senderNameDisplay').textContent.trim();
-            const formatted = `Happy New Year 2027!\n\n${msg}\n\nWarmest regards,\nBy ${sender}`;
-            copyText(formatted, 'Professional greeting copied');
+            const formatted = `Happy New Year ♥ 2027 ♥\n\n${msg}\n\n— Warmest regards ♥ by ${sender}`;
+            copyText(formatted, 'Professional greeting copied ♥');
         });
 
+        // Release a glowing heart wish lantern into the sky
+        const WISH_LABELS = ['Joy ♥', 'Love ♥', 'Peace ♥', 'Health ♥', 'Dreams ♥', '2027 ♥'];
+        document.getElementById('sendWishBtn').addEventListener('click', () => {
+            sound.playChimeNote();
+            const startX = app.width * (0.28 + Math.random() * 0.44);
+            const label = WISH_LABELS[Math.floor(Math.random() * WISH_LABELS.length)];
+            app.wishLanterns.push({
+                x: startX,
+                y: app.horizonY - 12,
+                vy: -(1.85 + Math.random() * 0.75),
+                sway: Math.random() * Math.PI * 2,
+                alpha: 0.2,
+                label
+            });
+            emitSparklerSparks(startX, app.horizonY - 12, 14, 1.3, true);
+            showToast(`Wish released: ${label}`);
+        });
+
+        // Rapid multi-rocket Sparkle Show button
+        document.getElementById('grandSalvoBtn').addEventListener('click', () => {
+            sound.playCelebrationChord();
+            spawnConfettiBurst(55);
+            spawnFallingCharm();
+            [0.2, 0.38, 0.5, 0.62, 0.8].forEach((ratio, idx) => {
+                setTimeout(() => {
+                    app.rockets.push(
+                        new PyrotechnicRocket(
+                            app.width * ratio,
+                            app.horizonY * (0.16 + (idx % 3) * 0.1)
+                        )
+                    );
+                }, idx * 80);
+            });
+            showToast('Grand Sparkle Show Launched ✦');
+        });
+
+        // Personalize Modal
         const personalizeModal = document.getElementById('personalizeModal');
-        const openPersonalize = () => {
+        const senderInput = document.getElementById('senderInput');
+        const messageInput = document.getElementById('messageInput');
+
+        function openPersonalizeModal() {
+            senderInput.value = document.getElementById('senderNameDisplay').textContent.trim();
+            messageInput.value = document.getElementById('greetingMessage').textContent.trim();
             personalizeModal.classList.remove('hidden');
             personalizeModal.classList.add('flex');
-        };
-        const closePersonalize = () => {
+        }
+
+        function closePersonalizeModal() {
             personalizeModal.classList.add('hidden');
             personalizeModal.classList.remove('flex');
-        };
+        }
 
-        document.getElementById('editSenderBtn').addEventListener('click', openPersonalize);
-        document.getElementById('senderNameDisplay').addEventListener('click', openPersonalize);
-        document.getElementById('cancelPersonalizeBtn').addEventListener('click', closePersonalize);
+        document.getElementById('editSenderBtn').addEventListener('click', openPersonalizeModal);
+        document.getElementById('senderNameDisplay').addEventListener('click', openPersonalizeModal);
+        document.getElementById('cancelPersonalizeBtn').addEventListener('click', closePersonalizeModal);
 
         document.getElementById('personalizeForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const newSender = document.getElementById('senderInput').value.trim();
-            const newMsg = document.getElementById('messageInput').value.trim();
-            if (newSender) document.getElementById('senderNameDisplay').textContent = newSender;
-            if (newMsg) document.getElementById('greetingMessage').textContent = newMsg;
-            closePersonalize();
-            showToast('Signature updated');
+            const newSender = senderInput.value.trim() || 'Your Caretaker';
+            const newMsg = messageInput.value.trim() || 'Wishing you warmth, bold milestones, and unforgettable moments in the year ahead. ♥';
+            document.getElementById('senderNameDisplay').textContent = newSender;
+            document.getElementById('greetingMessage').textContent = newMsg;
+            closePersonalizeModal();
+            showToast('Signature updated ♥');
         });
 
-        document.getElementById('replayBtn').addEventListener('click', replayCelebration);
+        // Replay Celebration
+        document.getElementById('replayBtn').addEventListener('click', () => {
+            app.revealed = false;
+            app.confetti = [];
+            app.rockets = [];
+            app.wishLanterns = [];
+            app.fallingCharms = [];
+            app.floatingNotes = [];
+            revealContainer.classList.remove('is-visible');
+            bottomActions.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            bottomActions.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            celebrateBtn.style.transform = 'translate(0px, 0px)';
+            celebrateBtn.style.pointerEvents = 'auto';
+            triggerWrapper.style.opacity = '1';
+        });
 
-        window.addEventListener('resize', resizeScene);
-        window.addEventListener('orientationchange', () => setTimeout(resizeScene, 120));
+        // --- Bootstrap on Window Load & Resize ---
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+
         window.onload = function () {
-            resizeScene();
+            resizeCanvas();
             requestAnimationFrame(animate);
         };
     </script>
